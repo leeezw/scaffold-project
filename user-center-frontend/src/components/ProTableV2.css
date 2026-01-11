@@ -51,24 +51,49 @@
 
 .pro-table-v2 .ant-pro-table-search .ant-input,
 .pro-table-v2 .ant-pro-table-search .ant-select-selector {
-  border-radius: var(--radius-md);
-  border-color: var(--border-color);
-  box-shadow: var(--shadow-sm);
-  font-family: var(--font-family);
-  font-size: var(--font-size-sm);
-  transition: all var(--transition-base) var(--ease-out);
+  border-radius: 0.88rem; /* 与表单一致 */
+  border: solid 0.063rem #d8e0f0 !important; /* 与表单一致，使用!important覆盖外层边框 */
+  box-shadow: 0rem 0.063rem 0.13rem rgba(184, 200, 224, 0.22); /* 与表单一致 */
+  font-family: 'PingFang SC', 'PingFang TC', 'PingFang HK', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  font-size: 0.88rem; /* 与表单一致 */
+  height: 3rem; /* 与表单一致 */
+  color: #7d8592; /* 与表单一致 */
+  padding: 0 1rem; /* 与表单一致 */
+  line-height: 3rem;
+  transition: all 0.2s ease;
+}
+
+/* 移除ProTable搜索表单外层容器的边框，只保留输入框内层边框 */
+.pro-table-v2 .ant-pro-table-search .ant-form-item-control-input {
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+.pro-table-v2 .ant-pro-table-search .ant-input-search .ant-input-group {
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+/* 确保输入框本身保留边框 */
+.pro-table-v2 .ant-pro-table-search .ant-input,
+.pro-table-v2 .ant-pro-table-search .ant-input-search .ant-input-group .ant-input {
+  border: solid 0.063rem #d8e0f0 !important; /* 只保留输入框本身的边框 */
+  box-shadow: 0rem 0.063rem 0.13rem rgba(184, 200, 224, 0.22) !important;
+  border-radius: 0.88rem 0 0 0.88rem !important; /* 左侧圆角 */
 }
 
 .pro-table-v2 .ant-pro-table-search .ant-input:hover,
 .pro-table-v2 .ant-pro-table-search .ant-select:hover .ant-select-selector {
-  border-color: var(--primary-color);
+  border-color: #3f8cff; /* 与表单一致 */
 }
 
 .pro-table-v2 .ant-pro-table-search .ant-input:focus,
 .pro-table-v2 .ant-pro-table-search .ant-input-focused,
 .pro-table-v2 .ant-pro-table-search .ant-select-focused .ant-select-selector {
-  border-color: var(--primary-color);
-  box-shadow: 0rem 0.063rem 0.13rem rgba(63, 140, 255, 0.3);
+  border-color: #3f8cff; /* 与表单一致 */
+  box-shadow: 0rem 0.063rem 0.13rem rgba(63, 140, 255, 0.3); /* 与表单一致 */
 }
 
 /* ==================== 工具栏搜索区域 ==================== */
@@ -89,56 +114,100 @@
 }
 
 .pro-table-v2 .ant-pro-table-list-toolbar-filter .search-input .ant-input {
-  border-radius: var(--radius-md);
-  border-color: var(--border-color);
-  box-shadow: var(--shadow-sm);
-  font-family: var(--font-family);
-  font-size: var(--font-size-sm);
-  transition: all var(--transition-base) var(--ease-out);
+  border-radius: 0.88rem; /* 与表单一致 */
+  border: solid 0.063rem #d8e0f0 !important; /* 与表单一致，使用!important覆盖外层边框 */
+  box-shadow: 0rem 0.063rem 0.13rem rgba(184, 200, 224, 0.22); /* 与表单一致 */
+  font-family: 'PingFang SC', 'PingFang TC', 'PingFang HK', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  font-size: 0.88rem; /* 与表单一致 */
+  height: 3rem; /* 与表单一致 */
+  color: #7d8592; /* 与表单一致 */
+  padding: 0 1rem; /* 与表单一致 */
+  line-height: 3rem;
+  transition: all 0.2s ease;
+}
+
+/* 移除工具栏搜索输入框外层容器的边框，只保留输入框内层边框 */
+.pro-table-v2 .ant-pro-table-list-toolbar-filter .search-input .ant-input-group-wrapper,
+.pro-table-v2 .ant-pro-table-list-toolbar-filter .search-input .ant-input-group,
+.pro-table-v2 .ant-pro-table-list-toolbar-filter .search-input .ant-input-wrapper,
+.pro-table-v2 .ant-pro-table-list-toolbar-filter .search-input .ant-input-search,
+.pro-table-v2 .ant-pro-table-list-toolbar-filter .search-input .ant-form-item-control-input,
+.pro-table-v2 .ant-pro-table-list-toolbar-filter .filter-form .ant-form-item-control-input {
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+.pro-table-v2 .ant-pro-table-list-toolbar-filter .search-input .ant-input-search .ant-input-group {
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+/* 确保输入框本身保留边框 */
+.pro-table-v2 .ant-pro-table-list-toolbar-filter .search-input .ant-input,
+.pro-table-v2 .ant-pro-table-list-toolbar-filter .search-input .ant-input-search .ant-input-group .ant-input,
+.pro-table-v2 .ant-pro-table-list-toolbar-filter .filter-form .ant-input {
+  border: solid 0.063rem #d8e0f0 !important; /* 只保留输入框本身的边框 */
+  box-shadow: 0rem 0.063rem 0.13rem rgba(184, 200, 224, 0.22) !important;
+  border-radius: 0.88rem !important;
 }
 
 .pro-table-v2 .ant-pro-table-list-toolbar-filter .search-input .ant-input:hover {
-  border-color: var(--primary-color);
+  border-color: #3f8cff; /* 与表单一致 */
 }
 
 .pro-table-v2 .ant-pro-table-list-toolbar-filter .search-input .ant-input:focus,
 .pro-table-v2 .ant-pro-table-list-toolbar-filter .search-input .ant-input-focused {
-  border-color: var(--primary-color);
-  box-shadow: 0rem 0.063rem 0.13rem rgba(63, 140, 255, 0.3);
+  border-color: #3f8cff; /* 与表单一致 */
+  box-shadow: 0rem 0.063rem 0.13rem rgba(63, 140, 255, 0.3); /* 与表单一致 */
 }
 
 .pro-table-v2 .ant-pro-table-list-toolbar-filter .search-input .ant-input-search-button {
-  border-radius: 0 var(--radius-md) var(--radius-md) 0;
-  background-color: var(--primary-color);
-  border-color: var(--primary-color);
-  box-shadow: var(--shadow-sm);
+  border-radius: 0 0.88rem 0.88rem 0; /* 与表单一致 */
+  background-color: #3f8cff; /* 与表单一致 */
+  border-color: #3f8cff;
+  box-shadow: 0rem 0.38rem 0.75rem rgba(63, 140, 255, 0.26); /* 与表单一致 */
+  height: 3rem; /* 与表单一致 */
 }
 
 .pro-table-v2 .ant-pro-table-list-toolbar-filter .search-input .ant-input-search-button:hover {
-  background-color: var(--primary-hover);
-  border-color: var(--primary-hover);
+  background-color: #2e6fd9; /* 与表单一致 */
+  border-color: #2e6fd9;
+  box-shadow: 0rem 0.5rem 1rem rgba(63, 140, 255, 0.35); /* 与表单一致 */
 }
 
 .pro-table-v2 .ant-pro-table-list-toolbar-filter .status-select {
   width: 140px;
+  height: 3rem; /* 与表单一致 */
 }
 
 .pro-table-v2 .ant-pro-table-list-toolbar-filter .status-select .ant-select-selector {
-  border-radius: var(--radius-md);
-  border-color: var(--border-color);
-  box-shadow: var(--shadow-sm);
-  font-family: var(--font-family);
-  font-size: var(--font-size-sm);
-  transition: all var(--transition-base) var(--ease-out);
+  border-radius: 0.88rem; /* 与表单一致 */
+  border: solid 0.063rem #d8e0f0; /* 与表单一致 */
+  box-shadow: 0rem 0.063rem 0.13rem rgba(184, 200, 224, 0.22); /* 与表单一致 */
+  font-family: 'PingFang SC', 'PingFang TC', 'PingFang HK', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  font-size: 0.88rem; /* 与表单一致 */
+  height: 3rem !important; /* 与表单一致 */
+  min-height: 3rem;
+  padding: 0 1rem; /* 与表单一致 */
+  transition: all 0.2s ease;
+}
+
+.pro-table-v2 .ant-pro-table-list-toolbar-filter .status-select .ant-select-selection-item {
+  line-height: 3rem;
+  height: 3rem;
+  font-size: 0.88rem; /* 与表单一致 */
+  color: #7d8592; /* 与表单一致 */
 }
 
 .pro-table-v2 .ant-pro-table-list-toolbar-filter .status-select:hover .ant-select-selector {
-  border-color: var(--primary-color);
+  border-color: #3f8cff; /* 与表单一致 */
 }
 
 .pro-table-v2 .ant-pro-table-list-toolbar-filter .status-select.ant-select-focused .ant-select-selector {
-  border-color: var(--primary-color);
-  box-shadow: 0rem 0.063rem 0.13rem rgba(63, 140, 255, 0.3);
+  border-color: #3f8cff; /* 与表单一致 */
+  box-shadow: 0rem 0.063rem 0.13rem rgba(63, 140, 255, 0.3); /* 与表单一致 */
 }
 
 .pro-table-v2 .ant-pro-table-list-toolbar-actions {
@@ -172,31 +241,52 @@
   background-color: var(--info-bg);
 }
 
-/* ==================== 工具栏按钮 ==================== */
-.pro-table-v2 .ant-btn-primary {
-  background-color: var(--primary-color);
-  border-color: var(--primary-color);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-md);
-  border: none;
-  padding: 0.75rem 1.5rem;
-  height: auto;
-  font-family: var(--font-family);
+/* ==================== 工具栏按钮 - 统一为表单样式 ==================== */
+.pro-table-v2 .ant-btn {
+  height: 2.75rem; /* 与表单一致 */
+  padding: 0 1.5rem; /* 与表单一致 */
+  font-size: 1rem; /* 与表单一致 */
+  border-radius: 0.88rem; /* 与表单一致 */
   font-weight: 700;
-  font-size: var(--font-size-md);
+  font-family: 'PingFang SC', 'PingFang TC', 'PingFang HK', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  line-height: 1.19rem;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.pro-table-v2 .ant-btn-primary {
+  background-color: #3f8cff; /* 与表单一致 */
+  border-color: #3f8cff;
   color: #ffffff;
-  transition: all var(--transition-base) var(--ease-out);
+  box-shadow: 0rem 0.38rem 0.75rem rgba(63, 140, 255, 0.26); /* 与表单一致 */
 }
 
 .pro-table-v2 .ant-btn-primary:hover,
 .pro-table-v2 .ant-btn-primary:focus {
-  background-color: var(--primary-hover);
-  border-color: var(--primary-hover);
-  box-shadow: var(--shadow-xl);
+  background-color: #2e6fd9; /* 与表单一致 */
+  border-color: #2e6fd9;
+  box-shadow: 0rem 0.5rem 1rem rgba(63, 140, 255, 0.35); /* 与表单一致 */
 }
 
 .pro-table-v2 .ant-btn-primary:active {
-  transform: translateY(1px);
+  transform: translateY(1px); /* 与表单一致 */
+}
+
+.pro-table-v2 .ant-btn-default {
+  background-color: transparent;
+  color: #7d8592; /* 与表单一致 */
+  border: 1px solid #d8e0f0; /* 与表单一致 */
+}
+
+.pro-table-v2 .ant-btn-default:hover {
+  background-color: #f8f9fa;
+  border-color: #3f8cff;
+  color: #3f8cff;
 }
 
 /* ==================== 分页 ==================== */

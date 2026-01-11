@@ -36,20 +36,69 @@
 
 .filter-search-input {
   width: 300px;
-  height: 36px !important;
+}
+
+/* 移除外层容器的边框 - 针对 ant-form-item-control-input */
+.filter-form .ant-form-item-control-input {
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+.filter-search-input .ant-input {
+  border-radius: 0.88rem; /* 与表单一致 */
+  border: solid 0.063rem #d8e0f0; /* 与表单一致 */
+  box-shadow: 0rem 0.063rem 0.13rem rgba(184, 200, 224, 0.22); /* 与表单一致 */
+  font-family: 'PingFang SC', 'PingFang TC', 'PingFang HK', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  font-size: 0.88rem; /* 与表单一致 */
+  height: 3rem !important; /* 与表单一致 */
+  color: #7d8592; /* 与表单一致 */
+  padding: 0 1rem; /* 与表单一致 */
+  line-height: 3rem;
+  transition: all 0.2s ease;
+}
+
+.filter-search-input .ant-input:hover {
+  border-color: #3f8cff; /* 与表单一致 */
+}
+
+.filter-search-input .ant-input:focus,
+.filter-search-input .ant-input-focused {
+  border-color: #3f8cff; /* 与表单一致 */
+  box-shadow: 0rem 0.063rem 0.13rem rgba(63, 140, 255, 0.3); /* 与表单一致 */
 }
 
 .filter-status-select {
   width: 200px;
+  height: 3rem; /* 与表单一致 */
 }
 
 .filter-status-select .ant-select-selector {
-  height: 36px !important;
-  min-height: 36px;
+  border-radius: 0.88rem; /* 与表单一致 */
+  border: solid 0.063rem #d8e0f0; /* 与表单一致 */
+  box-shadow: 0rem 0.063rem 0.13rem rgba(184, 200, 224, 0.22); /* 与表单一致 */
+  font-family: 'PingFang SC', 'PingFang TC', 'PingFang HK', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  font-size: 0.88rem; /* 与表单一致 */
+  height: 3rem !important; /* 与表单一致 */
+  min-height: 3rem;
+  padding: 0 1rem; /* 与表单一致 */
+  transition: all 0.2s ease;
 }
 
 .filter-status-select .ant-select-selection-item {
-  line-height: 34px;
+  line-height: 3rem;
+  height: 3rem;
+  font-size: 0.88rem; /* 与表单一致 */
+  color: #7d8592; /* 与表单一致 */
+}
+
+.filter-status-select:hover .ant-select-selector {
+  border-color: #3f8cff; /* 与表单一致 */
+}
+
+.filter-status-select.ant-select-focused .ant-select-selector {
+  border-color: #3f8cff; /* 与表单一致 */
+  box-shadow: 0rem 0.063rem 0.13rem rgba(63, 140, 255, 0.3); /* 与表单一致 */
 }
 
 .session-info-cell {

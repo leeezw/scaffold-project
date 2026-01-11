@@ -319,7 +319,7 @@ export default function UserList() {
           />
           <Button 
             type="text" 
-            icon={<PoweroffOutlined />} 
+            icon={<PoweroffOutlined />}
             size="small"
             title={record.status === 1 ? '禁用' : '启用'}
             danger={record.status === 1}
