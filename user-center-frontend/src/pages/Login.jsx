@@ -102,7 +102,7 @@ export default function Login() {
   return (
     <div className="login-page">
       <div className="login-form-container">
-        <h1 className="form-title">登录用户中心</h1>
+        <h1 className="form-title">登录设备租赁</h1>
 
         <form className="login-form" onSubmit={handleSubmit}>
           {error && (

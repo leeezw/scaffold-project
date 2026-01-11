@@ -596,8 +596,8 @@ export default function AppLayout() {
             </div>
             {!sidebarCollapsed && (
               <div className="logo-text">
-                <div className="logo-title">用户中心</div>
-                <div className="logo-subtitle">User Center</div>
+                <div className="logo-title">设备租赁</div>
+                <div className="logo-subtitle">Equipment Rental</div>
               </div>
             )}
             {/* 折叠按钮 */}
