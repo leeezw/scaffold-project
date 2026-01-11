@@ -264,6 +264,226 @@
   width: 100%;
 }
 
+/* ==================== 日历下拉面板样式优化 ==================== */
+/* 日历下拉容器 */
+.table-search-form .search-form-daterange .ant-picker-dropdown {
+  font-family: var(--font-family);
+}
+
+/* 日历面板容器 */
+.table-search-form .search-form-daterange .ant-picker-panel-container,
+.ant-picker-dropdown .ant-picker-panel-container {
+  border-radius: var(--radius-md) !important;
+  box-shadow: var(--shadow-lg) !important;
+  border: solid 0.063rem var(--border-color) !important;
+  background-color: #ffffff;
+  overflow: hidden;
+  font-family: var(--font-family);
+}
+
+/* 日历面板 */
+.table-search-form .search-form-daterange .ant-picker-panel,
+.ant-picker-dropdown .ant-picker-panel {
+  border: none !important;
+  background-color: transparent;
+}
+
+/* 移除面板之间的边框 */
+.table-search-form .search-form-daterange .ant-picker-panel:not(:first-of-type),
+.ant-picker-dropdown .ant-picker-panel:not(:first-of-type) {
+  border-left: none !important;
+}
+
+/* 日历头部 */
+.table-search-form .search-form-daterange .ant-picker-header,
+.ant-picker-dropdown .ant-picker-header {
+  border-bottom: 1px solid var(--border-light);
+  padding: var(--spacing-sm) var(--spacing-md);
+  font-family: var(--font-family);
+}
+
+/* 日历头部按钮 */
+.table-search-form .search-form-daterange .ant-picker-header button,
+.ant-picker-dropdown .ant-picker-header button {
+  border: none !important;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+  border-radius: var(--radius-sm);
+  transition: all 0.2s ease;
+  padding: 0.25rem 0.5rem;
+  height: auto;
+  line-height: 1.5;
+}
+
+.table-search-form .search-form-daterange .ant-picker-header button:hover,
+.ant-picker-dropdown .ant-picker-header button:hover {
+  background-color: var(--info-bg);
+  color: var(--primary-color);
+}
+
+/* 日历头部视图切换按钮 */
+.table-search-form .search-form-daterange .ant-picker-header-view button,
+.ant-picker-dropdown .ant-picker-header-view button {
+  font-weight: 600;
+  color: var(--text-primary);
+  font-size: var(--font-size-sm);
+}
+
+.table-search-form .search-form-daterange .ant-picker-header-view button:hover,
+.ant-picker-dropdown .ant-picker-header-view button:hover {
+  color: var(--primary-color);
+}
+
+/* 日历主体 */
+.table-search-form .search-form-daterange .ant-picker-body,
+.ant-picker-dropdown .ant-picker-body {
+  padding: var(--spacing-sm);
+  font-family: var(--font-family);
+}
+
+/* 日历表格 */
+.table-search-form .search-form-daterange .ant-picker-content,
+.ant-picker-dropdown .ant-picker-content {
+  font-family: var(--font-family);
+}
+
+/* 日历表格头部（星期） */
+.table-search-form .search-form-daterange .ant-picker-content th,
+.ant-picker-dropdown .ant-picker-content th {
+  border: none !important;
+  color: var(--text-secondary);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  padding: var(--spacing-xs) 0;
+  text-align: center;
+}
+
+/* 日历单元格 */
+.table-search-form .search-form-daterange .ant-picker-cell,
+.ant-picker-dropdown .ant-picker-cell {
+  border: none !important;
+  padding: 0.125rem;
+}
+
+/* 日历单元格内部 */
+.table-search-form .search-form-daterange .ant-picker-cell-inner,
+.ant-picker-dropdown .ant-picker-cell-inner {
+  border: none !important;
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-sm);
+  color: var(--text-primary);
+  font-family: var(--font-family);
+  transition: all 0.2s ease;
+  height: 2rem;
+  line-height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 日历单元格悬停状态 */
+.table-search-form .search-form-daterange .ant-picker-cell:hover .ant-picker-cell-inner,
+.ant-picker-dropdown .ant-picker-cell:hover .ant-picker-cell-inner {
+  background-color: var(--info-bg) !important;
+  color: var(--primary-color);
+}
+
+/* 日历单元格选中状态 */
+.table-search-form .search-form-daterange .ant-picker-cell-selected .ant-picker-cell-inner,
+.ant-picker-dropdown .ant-picker-cell-selected .ant-picker-cell-inner {
+  background-color: var(--primary-color) !important;
+  color: #ffffff !important;
+  font-weight: 600;
+}
+
+/* 日历单元格范围开始/结束 */
+.table-search-form .search-form-daterange .ant-picker-cell-range-start .ant-picker-cell-inner,
+.table-search-form .search-form-daterange .ant-picker-cell-range-end .ant-picker-cell-inner,
+.ant-picker-dropdown .ant-picker-cell-range-start .ant-picker-cell-inner,
+.ant-picker-dropdown .ant-picker-cell-range-end .ant-picker-cell-inner {
+  background-color: var(--primary-color) !important;
+  color: #ffffff !important;
+  font-weight: 600;
+}
+
+/* 日历单元格范围中间 */
+.table-search-form .search-form-daterange .ant-picker-cell-in-range .ant-picker-cell-inner,
+.ant-picker-dropdown .ant-picker-cell-in-range .ant-picker-cell-inner {
+  background-color: var(--info-bg) !important;
+  color: var(--primary-color);
+}
+
+/* 日历单元格今天 */
+.table-search-form .search-form-daterange .ant-picker-cell-today .ant-picker-cell-inner,
+.ant-picker-dropdown .ant-picker-cell-today .ant-picker-cell-inner {
+  border: 1px solid var(--primary-color) !important;
+  font-weight: 600;
+}
+
+/* 日历单元格禁用状态 */
+.table-search-form .search-form-daterange .ant-picker-cell-disabled .ant-picker-cell-inner,
+.ant-picker-dropdown .ant-picker-cell-disabled .ant-picker-cell-inner {
+  color: var(--text-disabled);
+  background-color: transparent;
+  cursor: not-allowed;
+}
+
+/* 日历单元格禁用状态悬停 */
+.table-search-form .search-form-daterange .ant-picker-cell-disabled:hover .ant-picker-cell-inner,
+.ant-picker-dropdown .ant-picker-cell-disabled:hover .ant-picker-cell-inner {
+  background-color: transparent !important;
+  color: var(--text-disabled) !important;
+}
+
+/* 日历底部（快捷选择） */
+.table-search-form .search-form-daterange .ant-picker-footer,
+.ant-picker-dropdown .ant-picker-footer {
+  border-top: 1px solid var(--border-light);
+  padding: var(--spacing-sm) var(--spacing-md);
+  font-family: var(--font-family);
+}
+
+.table-search-form .search-form-daterange .ant-picker-footer .ant-picker-now-btn,
+.ant-picker-dropdown .ant-picker-footer .ant-picker-now-btn {
+  color: var(--primary-color);
+  font-size: var(--font-size-sm);
+  font-family: var(--font-family);
+  border: none;
+  background: transparent;
+  padding: 0;
+  height: auto;
+  line-height: 1.5;
+  transition: all 0.2s ease;
+}
+
+.table-search-form .search-form-daterange .ant-picker-footer .ant-picker-now-btn:hover,
+.ant-picker-dropdown .ant-picker-footer .ant-picker-now-btn:hover {
+  color: var(--primary-hover);
+}
+
+/* 月份/年份选择面板 */
+.table-search-form .search-form-daterange .ant-picker-month-panel .ant-picker-cell-inner,
+.table-search-form .search-form-daterange .ant-picker-year-panel .ant-picker-cell-inner,
+.ant-picker-dropdown .ant-picker-month-panel .ant-picker-cell-inner,
+.ant-picker-dropdown .ant-picker-year-panel .ant-picker-cell-inner {
+  border-radius: var(--radius-sm);
+}
+
+/* 移除所有不必要的边框 */
+.table-search-form .search-form-daterange .ant-picker-panel-container *,
+.ant-picker-dropdown .ant-picker-panel-container * {
+  border-color: transparent !important;
+}
+
+/* 恢复必要的边框（仅用于分隔） */
+.table-search-form .search-form-daterange .ant-picker-header,
+.table-search-form .search-form-daterange .ant-picker-footer,
+.ant-picker-dropdown .ant-picker-header,
+.ant-picker-dropdown .ant-picker-footer {
+  border-color: var(--border-light) !important;
+}
+
 /* 重置按钮 */
 .table-search-form .search-reset-btn {
   height: 3rem;
