@@ -28,7 +28,7 @@ export default function EquipmentList() {
   const [modalVisible, setModalVisible] = useState(false);
   const [editingEquipment, setEditingEquipment] = useState(null);
   const [submitLoading, setSubmitLoading] = useState(false);
-  const [filterParams, setFilterParams] = useState({ currentStatus: 'all' });
+  const [filterParams, setFilterParams] = useState({});
   const [categories, setCategories] = useState([]);
   const [selectedRowKeys, setSelectedRowKeys] = useState([]);
   const { statsVisible, setStatsVisible, setShowStatsToggle } = usePageToolbar();
@@ -76,6 +76,14 @@ export default function EquipmentList() {
         clearTimeout(debounceTimerRef.current);
       }
     };
+  }, []);
+
+  // 组件挂载时触发一次数据加载
+  useEffect(() => {
+    // 确保ProTable在挂载时自动加载数据
+    if (actionRef.current) {
+      actionRef.current.reload();
+    }
   }, []);
 
   // 请求函数 - 适配 ProTableV2

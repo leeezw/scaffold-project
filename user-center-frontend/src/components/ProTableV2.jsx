@@ -80,6 +80,10 @@ export default function ProTableV2({
       if (finalParams.status === 'all') {
         delete finalParams.status;
       }
+      // 处理 currentStatus 参数（如果存在且是 'all'，则移除）
+      if (finalParams.currentStatus === 'all') {
+        delete finalParams.currentStatus;
+      }
 
       // 移除 ProTable 内部使用的参数，避免传递给后端
       delete finalParams.current;
