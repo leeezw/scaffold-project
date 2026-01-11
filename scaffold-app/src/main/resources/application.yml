@@ -15,9 +15,9 @@ spring:
   datasource:
     type: com.alibaba.druid.pool.DruidDataSource
     driver-class-name: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://129.211.62.23:3306/scaffold_db?useUnicode=true&characterEncoding=UTF-8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
-    username: scaffold_db
-    password: 8tti243RNhrZysDb
+    url: jdbc:mysql://129.211.62.23:3306/device?useUnicode=true&characterEncoding=UTF-8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: device
+    password: ptaDF22pGKDfX4E2
     
     # Druid 连接池配置
     druid:
@@ -64,10 +64,10 @@ spring:
 mybatis:
   # MyBatis 配置文件位置
   config-location: classpath:mybatis-config.xml
-  # Mapper XML 文件位置
-  mapper-locations: classpath:mapper/**/*.xml
+  # Mapper XML 文件位置（支持多模块，classpath* 会扫描所有 jar 包中的资源）
+  mapper-locations: classpath*:mapper/**/*.xml
   # 实体类包路径（别名）
-  type-aliases-package: com.kite.usercenter.entity
+  type-aliases-package: com.kite.usercenter.entity,com.kite.equipmentrental.entity
 
 # Springdoc OpenAPI (Swagger) 配置
 springdoc:
@@ -83,7 +83,7 @@ springdoc:
     - group: 'default'
       display-name: '默认接口组'
       paths-to-match: '/**'
-      packages-to-scan: com.kite.usercenter.controller
+      packages-to-scan: com.kite.usercenter.controller,com.kite.equipmentrental.controller
 
 # Knife4j 配置
 knife4j:

@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.kite.equipmentrental.mapper.RentalOrderMapper">
+
+    <resultMap id="BaseResultMap" type="com.kite.equipmentrental.entity.RentalOrder">
+        <id column="id" property="id"/>
+        <result column="order_no" property="orderNo"/>
+        <result column="customer_id" property="customerId"/>
+        <result column="order_type" property="orderType"/>
+        <result column="order_status" property="orderStatus"/>
+        <result column="start_date" property="startDate"/>
+        <result column="end_date" property="endDate"/>
+        <result column="actual_return_date" property="actualReturnDate"/>
+        <result column="total_amount" property="totalAmount"/>
+        <result column="deposit_amount" property="depositAmount"/>
+        <result column="daily_rate" property="dailyRate"/>
+        <result column="discount" property="discount"/>
+        <result column="overdue_fee" property="overdueFee"/>
+        <result column="damage_fee" property="damageFee"/>
+        <result column="final_amount" property="finalAmount"/>
+        <result column="remark" property="remark"/>
+        <result column="created_by" property="createdBy"/>
+        <result column="confirmed_by" property="confirmedBy"/>
+        <result column="confirmed_at" property="confirmedAt"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <sql id="BaseColumns">
+        id, order_no, customer_id, order_type, order_status, start_date, end_date,
+        actual_return_date, total_amount, deposit_amount, daily_rate, discount,
+        overdue_fee, damage_fee, final_amount, remark, created_by, confirmed_by,
+        confirmed_at, create_time, update_time
+    </sql>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO rental_order (order_no, customer_id, order_type, order_status, start_date, end_date,
+                                 total_amount, deposit_amount, daily_rate, discount, final_amount,
+                                 remark, created_by)
+        VALUES (#{orderNo}, #{customerId}, #{orderType}, #{orderStatus}, #{startDate}, #{endDate},
+                #{totalAmount}, #{depositAmount}, #{dailyRate}, #{discount}, #{finalAmount},
+                #{remark}, #{createdBy})
+    </insert>
+
+    <update id="update">
+        UPDATE rental_order
+        <set>
+            <if test="orderStatus != null"> order_status = #{orderStatus},</if>
+            <if test="actualReturnDate != null"> actual_return_date = #{actualReturnDate},</if>
+            <if test="overdueFee != null"> overdue_fee = #{overdueFee},</if>
+            <if test="damageFee != null"> damage_fee = #{damageFee},</if>
+            <if test="finalAmount != null"> final_amount = #{finalAmount},</if>
+            <if test="remark != null"> remark = #{remark},</if>
+            <if test="confirmedBy != null"> confirmed_by = #{confirmedBy},</if>
+            <if test="confirmedAt != null"> confirmed_at = #{confirmedAt},</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT <include refid="BaseColumns"/>
+        FROM rental_order
+        WHERE id = #{id}
+    </select>
+
+    <select id="selectByOrderNo" resultMap="BaseResultMap">
+        SELECT <include refid="BaseColumns"/>
+        FROM rental_order
+        WHERE order_no = #{orderNo}
+    </select>
+
+    <select id="selectPage" resultMap="BaseResultMap">
+        SELECT <include refid="BaseColumns"/>
+        FROM rental_order
+        <where>
+            <if test="keyword != null and keyword != ''">
+                AND order_no LIKE CONCAT('%', #{keyword}, '%')
+            </if>
+            <if test="customerId != null">
+                AND customer_id = #{customerId}
+            </if>
+            <if test="orderStatus != null and orderStatus != ''">
+                AND order_status = #{orderStatus}
+            </if>
+            <if test="startDate != null">
+                AND start_date &gt;= #{startDate}
+            </if>
+            <if test="endDate != null">
+                AND end_date &lt;= #{endDate}
+            </if>
+        </where>
+        ORDER BY create_time DESC
+        LIMIT #{offset}, #{limit}
+    </select>
+
+    <select id="count" resultType="long">
+        SELECT COUNT(*)
+        FROM rental_order
+        <where>
+            <if test="keyword != null and keyword != ''">
+                AND order_no LIKE CONCAT('%', #{keyword}, '%')
+            </if>
+            <if test="customerId != null">
+                AND customer_id = #{customerId}
+            </if>
+            <if test="orderStatus != null and orderStatus != ''">
+                AND order_status = #{orderStatus}
+            </if>
+            <if test="startDate != null">
+                AND start_date &gt;= #{startDate}
+            </if>
+            <if test="endDate != null">
+                AND end_date &lt;= #{endDate}
+            </if>
+        </where>
+    </select>
+
+    <select id="selectConflictingOrders" resultMap="BaseResultMap">
+        SELECT DISTINCT ro.id, ro.order_no, ro.customer_id, ro.order_type, ro.order_status,
+               ro.start_date, ro.end_date, ro.actual_return_date, ro.total_amount, ro.deposit_amount,
+               ro.daily_rate, ro.discount, ro.overdue_fee, ro.damage_fee, ro.final_amount,
+               ro.remark, ro.created_by, ro.confirmed_by, ro.confirmed_at, ro.create_time, ro.update_time
+        FROM rental_order ro
+        INNER JOIN rental_order_equipment roe ON ro.id = roe.order_id
+        WHERE roe.equipment_id = #{equipmentId}
+          AND ro.order_status IN ('PENDING', 'CONFIRMED', 'RENTING')
+          <if test="excludeOrderId != null">
+              AND ro.id != #{excludeOrderId}
+          </if>
+          AND (
+              (#{startDate} BETWEEN ro.start_date AND ro.end_date)
+              OR (#{endDate} BETWEEN ro.start_date AND ro.end_date)
+              OR (ro.start_date BETWEEN #{startDate} AND #{endDate})
+              OR (ro.end_date BETWEEN #{startDate} AND #{endDate})
+          )
+    </select>
+
+</mapper>
+

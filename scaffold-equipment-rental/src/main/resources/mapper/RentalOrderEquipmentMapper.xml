@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.kite.equipmentrental.mapper.RentalOrderEquipmentMapper">
+
+    <resultMap id="BaseResultMap" type="com.kite.equipmentrental.entity.RentalOrderEquipment">
+        <id column="id" property="id"/>
+        <result column="order_id" property="orderId"/>
+        <result column="equipment_id" property="equipmentId"/>
+        <result column="quantity" property="quantity"/>
+        <result column="daily_rate" property="dailyRate"/>
+        <result column="create_time" property="createTime"/>
+    </resultMap>
+
+    <sql id="BaseColumns">
+        id, order_id, equipment_id, quantity, daily_rate, create_time
+    </sql>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO rental_order_equipment (order_id, equipment_id, quantity, daily_rate)
+        VALUES (#{orderId}, #{equipmentId}, #{quantity}, #{dailyRate})
+    </insert>
+
+    <delete id="deleteByOrderId">
+        DELETE FROM rental_order_equipment WHERE order_id = #{orderId}
+    </delete>
+
+    <select id="selectByOrderId" resultMap="BaseResultMap">
+        SELECT <include refid="BaseColumns"/>
+        FROM rental_order_equipment
+        WHERE order_id = #{orderId}
+    </select>
+
+    <select id="selectByEquipmentId" resultMap="BaseResultMap">
+        SELECT <include refid="BaseColumns"/>
+        FROM rental_order_equipment
+        WHERE equipment_id = #{equipmentId}
+    </select>
+
+</mapper>
+

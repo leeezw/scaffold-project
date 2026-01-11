@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.kite.equipmentrental.mapper.CustomerMapper">
+
+    <resultMap id="BaseResultMap" type="com.kite.equipmentrental.entity.Customer">
+        <id column="id" property="id"/>
+        <result column="name" property="name"/>
+        <result column="type" property="type"/>
+        <result column="id_card" property="idCard"/>
+        <result column="company_name" property="companyName"/>
+        <result column="company_code" property="companyCode"/>
+        <result column="phone" property="phone"/>
+        <result column="email" property="email"/>
+        <result column="address" property="address"/>
+        <result column="credit_level" property="creditLevel"/>
+        <result column="deposit" property="deposit"/>
+        <result column="remark" property="remark"/>
+        <result column="status" property="status"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <sql id="BaseColumns">
+        id, name, type, id_card, company_name, company_code, phone, email,
+        address, credit_level, deposit, remark, status, create_time, update_time
+    </sql>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO customer (name, type, id_card, company_name, company_code, phone, email,
+                             address, credit_level, deposit, remark, status)
+        VALUES (#{name}, #{type}, #{idCard}, #{companyName}, #{companyCode}, #{phone}, #{email},
+                #{address}, #{creditLevel}, #{deposit}, #{remark}, #{status})
+    </insert>
+
+    <update id="update">
+        UPDATE customer
+        <set>
+            <if test="name != null"> name = #{name},</if>
+            <if test="type != null"> type = #{type},</if>
+            <if test="idCard != null"> id_card = #{idCard},</if>
+            <if test="companyName != null"> company_name = #{companyName},</if>
+            <if test="companyCode != null"> company_code = #{companyCode},</if>
+            <if test="phone != null"> phone = #{phone},</if>
+            <if test="email != null"> email = #{email},</if>
+            <if test="address != null"> address = #{address},</if>
+            <if test="creditLevel != null"> credit_level = #{creditLevel},</if>
+            <if test="deposit != null"> deposit = #{deposit},</if>
+            <if test="remark != null"> remark = #{remark},</if>
+            <if test="status != null"> status = #{status},</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM customer WHERE id = #{id}
+    </delete>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT <include refid="BaseColumns"/>
+        FROM customer
+        WHERE id = #{id}
+    </select>
+
+    <select id="selectByPhone" resultMap="BaseResultMap">
+        SELECT <include refid="BaseColumns"/>
+        FROM customer
+        WHERE phone = #{phone}
+    </select>
+
+    <select id="selectPage" resultMap="BaseResultMap">
+        SELECT <include refid="BaseColumns"/>
+        FROM customer
+        <where>
+            <if test="keyword != null and keyword != ''">
+                AND (name LIKE CONCAT('%', #{keyword}, '%')
+                OR phone LIKE CONCAT('%', #{keyword}, '%')
+                OR company_name LIKE CONCAT('%', #{keyword}, '%'))
+            </if>
+            <if test="type != null and type != ''">
+                AND type = #{type}
+            </if>
+            <if test="creditLevel != null and creditLevel != ''">
+                AND credit_level = #{creditLevel}
+            </if>
+        </where>
+        ORDER BY create_time DESC
+        LIMIT #{offset}, #{limit}
+    </select>
+
+    <select id="count" resultType="long">
+        SELECT COUNT(*)
+        FROM customer
+        <where>
+            <if test="keyword != null and keyword != ''">
+                AND (name LIKE CONCAT('%', #{keyword}, '%')
+                OR phone LIKE CONCAT('%', #{keyword}, '%')
+                OR company_name LIKE CONCAT('%', #{keyword}, '%'))
+            </if>
+            <if test="type != null and type != ''">
+                AND type = #{type}
+            </if>
+            <if test="creditLevel != null and creditLevel != ''">
+                AND credit_level = #{creditLevel}
+            </if>
+        </where>
+    </select>
+
+</mapper>
+

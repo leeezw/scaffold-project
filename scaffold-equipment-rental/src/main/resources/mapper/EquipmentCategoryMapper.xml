@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.kite.equipmentrental.mapper.EquipmentCategoryMapper">
+
+    <resultMap id="BaseResultMap" type="com.kite.equipmentrental.entity.EquipmentCategory">
+        <id column="id" property="id"/>
+        <result column="code" property="code"/>
+        <result column="name" property="name"/>
+        <result column="parent_id" property="parentId"/>
+        <result column="description" property="description"/>
+        <result column="sort" property="sort"/>
+        <result column="status" property="status"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <sql id="BaseColumns">
+        id, code, name, parent_id, description, sort, status, create_time, update_time
+    </sql>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO equipment_category (code, name, parent_id, description, sort, status)
+        VALUES (#{code}, #{name}, #{parentId}, #{description}, #{sort}, #{status})
+    </insert>
+
+    <update id="update">
+        UPDATE equipment_category
+        <set>
+            <if test="code != null"> code = #{code},</if>
+            <if test="name != null"> name = #{name},</if>
+            <if test="parentId != null"> parent_id = #{parentId},</if>
+            <if test="description != null"> description = #{description},</if>
+            <if test="sort != null"> sort = #{sort},</if>
+            <if test="status != null"> status = #{status},</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM equipment_category WHERE id = #{id}
+    </delete>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT <include refid="BaseColumns"/>
+        FROM equipment_category
+        WHERE id = #{id}
+    </select>
+
+    <select id="selectByCode" resultMap="BaseResultMap">
+        SELECT <include refid="BaseColumns"/>
+        FROM equipment_category
+        WHERE code = #{code}
+    </select>
+
+    <select id="selectAll" resultMap="BaseResultMap">
+        SELECT <include refid="BaseColumns"/>
+        FROM equipment_category
+        WHERE status = 1
+        ORDER BY sort ASC, create_time ASC
+    </select>
+
+    <select id="selectByParentId" resultMap="BaseResultMap">
+        SELECT <include refid="BaseColumns"/>
+        FROM equipment_category
+        WHERE parent_id = #{parentId} AND status = 1
+        ORDER BY sort ASC, create_time ASC
+    </select>
+
+</mapper>
+

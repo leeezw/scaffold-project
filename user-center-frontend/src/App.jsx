@@ -8,6 +8,9 @@ import SessionList from './pages/SessionList.jsx';
 import NotificationCenter from './pages/NotificationCenter.jsx';
 import Profile from './pages/Profile.jsx';
 import ComponentShowcase from './pages/ComponentShowcase.jsx';
+import EquipmentList from './pages/EquipmentList.jsx';
+import RentalOrderList from './pages/RentalOrderList.jsx';
+import EquipmentCategoryList from './pages/EquipmentCategoryList.jsx';
 import AppLayout from './components/AppLayout.jsx';
 
 function PrivateRoute({ children }) {
@@ -37,6 +40,9 @@ export default function App() {
         <Route path="notifications" element={<NotificationCenter />} />
         <Route path="profile" element={<Profile />} />
         <Route path="components" element={<ComponentShowcase />} />
+        <Route path="equipments" element={<EquipmentList />} />
+        <Route path="equipment-categories" element={<EquipmentCategoryList />} />
+        <Route path="rental-orders" element={<RentalOrderList />} />
       </Route>
     </Routes>
   );

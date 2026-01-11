@@ -1,0 +1,104 @@
+/* 设备分类列表页面样式 - 基于设计系统 */
+
+.equipment-category-list-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+/* 统计卡片、搜索区域等样式复用 UserList.css */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-xs);
+}
+
+.stats-grid .stat-card.ant-card {
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-color);
+  transition: all var(--transition-base) var(--ease-out);
+}
+
+.stats-grid .stat-card.ant-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.stats-grid .stat-card .ant-card-body {
+  padding: var(--spacing-md) var(--spacing-lg);
+}
+
+.stats-grid .stat-card .ant-statistic-title {
+  font-size: var(--font-size-xs);
+  color: var(--text-secondary);
+  font-weight: 500;
+  margin-bottom: 0.25rem;
+}
+
+.stats-grid .stat-card .ant-statistic-content {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.stats-grid .stat-card .ant-statistic-content-prefix {
+  margin-right: var(--spacing-sm);
+}
+
+.search-section {
+  background-color: var(--bg-primary);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-light);
+  padding: var(--spacing-md);
+}
+
+.category-form-modal.ant-modal-centered .ant-modal {
+  top: 50%;
+  transform: translateY(-50%);
+  padding-bottom: 0;
+}
+
+.category-form-modal .ant-modal-content {
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  max-height: calc(100vh - 120px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.category-form-modal .ant-modal-header {
+  border-bottom: 1px solid var(--border-light);
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  flex-shrink: 0;
+}
+
+.category-form-modal .ant-modal-title {
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  color: var(--text-primary);
+  font-family: var(--font-family);
+}
+
+.category-form-modal .ant-modal-body {
+  padding: var(--spacing-md) var(--spacing-lg);
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+  max-height: calc(100vh - 300px);
+}
+
+.category-form-modal .ant-modal-footer {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .category-form-modal {
+    width: 90% !important;
+    max-width: 600px;
+  }
+}
+

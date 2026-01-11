@@ -19,6 +19,7 @@ const { RangePicker } = DatePicker;
  * @param {string} props.config.keywordPlaceholder - 关键词占位符
  * @param {boolean} props.config.showStatus - 是否显示状态筛选，默认 true
  * @param {Array} props.config.statusOptions - 状态选项，默认 [{label: '全部', value: 'all'}, {label: '启用', value: 1}, {label: '禁用', value: 0}]
+ * @param {string} props.config.statusName - 状态字段名，默认 'status'
  * @param {boolean} props.config.showDateRange - 是否显示日期范围，默认 false
  * @param {string} props.config.dateRangePlaceholder - 日期范围占位符
  * @param {string} props.config.dateRangeStartName - 开始时间字段名，默认 'startTime'
@@ -44,6 +45,7 @@ export default function TableSearchForm({
       { label: '启用', value: 1 },
       { label: '禁用', value: 0 },
     ],
+    statusName = 'status',
     showDateRange = false,
     dateRangePlaceholder = ['开始时间', '结束时间'],
     dateRangeStartName = 'startTime',
@@ -90,7 +92,7 @@ export default function TableSearchForm({
           )}
 
           {showStatus && (
-            <Form.Item name="status" className="search-form-item search-form-status">
+            <Form.Item name={statusName} className="search-form-item search-form-status">
               <Select
                 placeholder="状态"
                 allowClear

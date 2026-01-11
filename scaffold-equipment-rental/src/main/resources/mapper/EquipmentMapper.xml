@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.kite.equipmentrental.mapper.EquipmentMapper">
+
+    <resultMap id="BaseResultMap" type="com.kite.equipmentrental.entity.Equipment">
+        <id column="id" property="id"/>
+        <result column="category_id" property="categoryId"/>
+        <result column="name" property="name"/>
+        <result column="model" property="model"/>
+        <result column="serial_number" property="serialNumber"/>
+        <result column="brand" property="brand"/>
+        <result column="purchase_date" property="purchaseDate"/>
+        <result column="purchase_price" property="purchasePrice"/>
+        <result column="daily_rate" property="dailyRate"/>
+        <result column="current_status" property="currentStatus"/>
+        <result column="location" property="location"/>
+        <result column="description" property="description"/>
+        <result column="images" property="images"/>
+        <result column="status" property="status"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <sql id="BaseColumns">
+        id, category_id, name, model, serial_number, brand, purchase_date, purchase_price,
+        daily_rate, current_status, location, description, images, status, create_time, update_time
+    </sql>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO equipment (category_id, name, model, serial_number, brand, purchase_date,
+                               purchase_price, daily_rate, current_status, location, description, images, status)
+        VALUES (#{categoryId}, #{name}, #{model}, #{serialNumber}, #{brand}, #{purchaseDate},
+                #{purchasePrice}, #{dailyRate}, #{currentStatus}, #{location}, #{description}, #{images}, #{status})
+    </insert>
+
+    <update id="update">
+        UPDATE equipment
+        <set>
+            <if test="categoryId != null"> category_id = #{categoryId},</if>
+            <if test="name != null"> name = #{name},</if>
+            <if test="model != null"> model = #{model},</if>
+            <if test="serialNumber != null"> serial_number = #{serialNumber},</if>
+            <if test="brand != null"> brand = #{brand},</if>
+            <if test="purchaseDate != null"> purchase_date = #{purchaseDate},</if>
+            <if test="purchasePrice != null"> purchase_price = #{purchasePrice},</if>
+            <if test="dailyRate != null"> daily_rate = #{dailyRate},</if>
+            <if test="currentStatus != null"> current_status = #{currentStatus},</if>
+            <if test="location != null"> location = #{location},</if>
+            <if test="description != null"> description = #{description},</if>
+            <if test="images != null"> images = #{images},</if>
+            <if test="status != null"> status = #{status},</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <update id="updateStatus">
+        UPDATE equipment SET current_status = #{status} WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM equipment WHERE id = #{id}
+    </delete>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT <include refid="BaseColumns"/>
+        FROM equipment
+        WHERE id = #{id}
+    </select>
+
+    <select id="selectPage" resultMap="BaseResultMap">
+        SELECT <include refid="BaseColumns"/>
+        FROM equipment
+        <where>
+            <if test="keyword != null and keyword != ''">
+                AND (name LIKE CONCAT('%', #{keyword}, '%')
+                OR model LIKE CONCAT('%', #{keyword}, '%')
+                OR serial_number LIKE CONCAT('%', #{keyword}, '%'))
+            </if>
+            <if test="categoryId != null">
+                AND category_id = #{categoryId}
+            </if>
+            <if test="status != null">
+                AND status = #{status}
+            </if>
+            <if test="currentStatus != null and currentStatus != ''">
+                AND current_status = #{currentStatus}
+            </if>
+        </where>
+        ORDER BY create_time DESC
+        LIMIT #{offset}, #{limit}
+    </select>
+
+    <select id="count" resultType="long">
+        SELECT COUNT(*)
+        FROM equipment
+        <where>
+            <if test="keyword != null and keyword != ''">
+                AND (name LIKE CONCAT('%', #{keyword}, '%')
+                OR model LIKE CONCAT('%', #{keyword}, '%')
+                OR serial_number LIKE CONCAT('%', #{keyword}, '%'))
+            </if>
+            <if test="categoryId != null">
+                AND category_id = #{categoryId}
+            </if>
+            <if test="status != null">
+                AND status = #{status}
+            </if>
+            <if test="currentStatus != null and currentStatus != ''">
+                AND current_status = #{currentStatus}
+            </if>
+        </where>
+    </select>
+
+    <select id="selectAvailableEquipments" resultMap="BaseResultMap">
+        SELECT DISTINCT e.id, e.category_id, e.name, e.model, e.serial_number, e.brand,
+               e.purchase_date, e.purchase_price, e.daily_rate, e.current_status,
+               e.location, e.description, e.images, e.status, e.create_time, e.update_time
+        FROM equipment e
+        WHERE e.status = 1
+          AND e.current_status = 'AVAILABLE'
+          <if test="categoryId != null">
+              AND e.category_id = #{categoryId}
+          </if>
+          AND e.id NOT IN (
+              SELECT DISTINCT roe.equipment_id
+              FROM rental_order_equipment roe
+              INNER JOIN rental_order ro ON roe.order_id = ro.id
+              WHERE ro.order_status IN ('PENDING', 'CONFIRMED', 'RENTING')
+                AND (
+                    (#{startDate} BETWEEN ro.start_date AND ro.end_date)
+                    OR (#{endDate} BETWEEN ro.start_date AND ro.end_date)
+                    OR (ro.start_date BETWEEN #{startDate} AND #{endDate})
+                    OR (ro.end_date BETWEEN #{startDate} AND #{endDate})
+                )
+          )
+    </select>
+
+</mapper>
+
