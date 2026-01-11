@@ -412,7 +412,7 @@ export default function PermissionList() {
       <Drawer
         title={drawerMode === 'edit' ? '编辑权限/菜单' : '新增权限/菜单'}
         placement="right"
-        width={560}
+        size={560}
         open={drawerVisible}
         onClose={handleDrawerClose}
         extra={(

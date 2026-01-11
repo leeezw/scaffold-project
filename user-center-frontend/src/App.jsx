@@ -5,6 +5,9 @@ import UserList from './pages/UserList.jsx';
 import RoleList from './pages/RoleList.jsx';
 import PermissionList from './pages/PermissionList.jsx';
 import SessionList from './pages/SessionList.jsx';
+import NotificationCenter from './pages/NotificationCenter.jsx';
+import Profile from './pages/Profile.jsx';
+import ComponentShowcase from './pages/ComponentShowcase.jsx';
 import AppLayout from './components/AppLayout.jsx';
 
 function PrivateRoute({ children }) {
@@ -31,6 +34,9 @@ export default function App() {
         <Route path="roles" element={<RoleList />} />
         <Route path="permissions" element={<PermissionList />} />
         <Route path="sessions" element={<SessionList />} />
+        <Route path="notifications" element={<NotificationCenter />} />
+        <Route path="profile" element={<Profile />} />
+        <Route path="components" element={<ComponentShowcase />} />
       </Route>
     </Routes>
   );

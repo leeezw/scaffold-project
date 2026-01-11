@@ -617,7 +617,7 @@ export default function RoleList() {
       <Drawer
         title={grantRole ? `菜单授权 - ${grantRole.name || grantRole.code}` : '菜单授权'}
         placement="right"
-        width={420}
+        size={420}
         open={grantDrawerVisible}
         onClose={() => {
           setGrantDrawerVisible(false);
