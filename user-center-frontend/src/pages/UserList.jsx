@@ -307,9 +307,10 @@ export default function UserList() {
       title: '操作',
       key: 'action',
       valueType: 'option',
-      width: 200,
+      width: 180,
+      fixed: 'right',
       render: (_, record) => (
-        <Space size="small">
+        <Space size={4} wrap>
           <Button 
             type="text" 
             icon={<EditOutlined />} 

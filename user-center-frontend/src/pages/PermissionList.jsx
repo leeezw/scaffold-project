@@ -342,12 +342,12 @@ export default function PermissionList() {
               <Skeleton active paragraph={{ rows: 8 }} />
             </div>
           ) : selectedPermission ? (
-            <Descriptions column={1} bordered>
+            <Descriptions column={1} bordered className="permission-detail-descriptions">
               <Descriptions.Item label="权限编码">
-                <code>{selectedPermission.code}</code>
+                <code>{selectedPermission.code || '-'}</code>
               </Descriptions.Item>
               <Descriptions.Item label="权限名称">
-                {selectedPermission.name}
+                {selectedPermission.name || '-'}
               </Descriptions.Item>
               <Descriptions.Item label="类型">
                 <Space>
@@ -355,13 +355,15 @@ export default function PermissionList() {
                   {getTypeText(selectedPermission.type)}
                 </Space>
               </Descriptions.Item>
-              {selectedPermission.path && (
-                <Descriptions.Item label="路径">
+              <Descriptions.Item label="路径">
+                {selectedPermission.path ? (
                   <code>{selectedPermission.path}</code>
-                </Descriptions.Item>
-              )}
-              {selectedPermission.method && (
-                <Descriptions.Item label="HTTP方法">
+                ) : (
+                  <span style={{ color: 'var(--text-tertiary)' }}>-</span>
+                )}
+              </Descriptions.Item>
+              <Descriptions.Item label="HTTP方法">
+                {selectedPermission.method ? (
                   <Tag color={
                     selectedPermission.method === 'GET' ? 'blue' :
                     selectedPermission.method === 'POST' ? 'green' :
@@ -370,28 +372,36 @@ export default function PermissionList() {
                   }>
                     {selectedPermission.method}
                   </Tag>
-                </Descriptions.Item>
-              )}
+                ) : (
+                  <span style={{ color: 'var(--text-tertiary)' }}>-</span>
+                )}
+              </Descriptions.Item>
               <Descriptions.Item label="状态">
                 <Tag color={selectedPermission.status === 1 ? 'success' : 'error'}>
                   {selectedPermission.status === 1 ? '启用' : '禁用'}
                 </Tag>
               </Descriptions.Item>
-              {selectedPermission.sort !== null && selectedPermission.sort !== undefined && (
-                <Descriptions.Item label="排序">
-                  {selectedPermission.sort}
-                </Descriptions.Item>
-              )}
-              {selectedPermission.createTime && (
-                <Descriptions.Item label="创建时间">
-                  {formatDateTime(selectedPermission.createTime)}
-                </Descriptions.Item>
-              )}
-              {selectedPermission.updateTime && (
-                <Descriptions.Item label="更新时间">
-                  {formatDateTime(selectedPermission.updateTime)}
-                </Descriptions.Item>
-              )}
+              <Descriptions.Item label="排序">
+                {selectedPermission.sort !== null && selectedPermission.sort !== undefined ? (
+                  selectedPermission.sort
+                ) : (
+                  <span style={{ color: 'var(--text-tertiary)' }}>-</span>
+                )}
+              </Descriptions.Item>
+              <Descriptions.Item label="创建时间">
+                {selectedPermission.createTime ? (
+                  formatDateTime(selectedPermission.createTime)
+                ) : (
+                  <span style={{ color: 'var(--text-tertiary)' }}>-</span>
+                )}
+              </Descriptions.Item>
+              <Descriptions.Item label="更新时间">
+                {selectedPermission.updateTime ? (
+                  formatDateTime(selectedPermission.updateTime)
+                ) : (
+                  <span style={{ color: 'var(--text-tertiary)' }}>-</span>
+                )}
+              </Descriptions.Item>
             </Descriptions>
           ) : (
             <Empty description="请选择一个权限查看详情" />

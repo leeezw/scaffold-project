@@ -318,9 +318,10 @@ export default function SessionList() {
     {
       title: '操作',
       key: 'action',
-      width: 260,
+      width: 200,
+      fixed: 'right',
       render: (_, record) => (
-        <Space size="small">
+        <Space size={4} wrap>
           <Button 
             type="text" 
             icon={<LogoutOutlined />} 

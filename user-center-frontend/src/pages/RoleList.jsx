@@ -417,8 +417,9 @@ export default function RoleList() {
       key: 'action',
       valueType: 'option',
       width: 200,
+      fixed: 'right',
       render: (_, record) => (
-        <Space size="small">
+        <Space size={4} wrap>
           <Button 
             type="text" 
             icon={<SafetyOutlined />} 

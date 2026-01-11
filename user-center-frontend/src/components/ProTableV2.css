@@ -237,6 +237,35 @@
   padding: var(--spacing-md);
 }
 
+/* 操作列样式优化 */
+.pro-table-v2 .ant-table-tbody > tr > td:last-child {
+  white-space: nowrap;
+  padding: var(--spacing-sm) var(--spacing-md) !important;
+}
+
+.pro-table-v2 .ant-table-tbody > tr > td:last-child .ant-space {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+}
+
+/* 操作列中的小按钮样式 */
+.pro-table-v2 .ant-table-tbody > tr > td:last-child .ant-btn-sm,
+.pro-table-v2 .ant-table-tbody > tr > td:last-child .ant-btn[class*="size-small"] {
+  min-width: auto;
+  padding: 0 8px !important;
+  height: 28px !important;
+  font-size: 14px !important;
+  line-height: 28px !important;
+  border-radius: var(--radius-sm);
+}
+
+.pro-table-v2 .ant-table-tbody > tr > td:last-child .ant-btn-sm .anticon,
+.pro-table-v2 .ant-table-tbody > tr > td:last-child .ant-btn[class*="size-small"] .anticon {
+  font-size: 14px;
+}
+
 .pro-table-v2 .ant-table-tbody > tr:hover > td {
   background-color: var(--info-bg);
 }
