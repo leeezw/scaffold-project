@@ -1,6 +1,6 @@
 import { Outlet, useNavigate, useLocation } from 'react-router-dom';
 import { useState, useEffect, useRef, useMemo, useCallback, createContext, useContext } from 'react';
-import { Button, Dropdown, Avatar, Badge, Breadcrumb, Empty, Spin } from 'antd';
+import { Button, Dropdown, Avatar, Badge, Breadcrumb, Empty, Spin, Drawer, List, Tabs, Input, Tag, Popconfirm, Space } from 'antd';
 import { 
   // SearchOutlined, // 搜索框已移除
   BellOutlined, 
@@ -20,11 +20,21 @@ import {
   MenuUnfoldOutlined,
   UpOutlined,
   ProfileOutlined,
+  CheckCircleOutlined,
+  CloseCircleOutlined,
+  InfoCircleOutlined,
+  WarningOutlined,
+  DeleteOutlined,
+  ReadOutlined,
+  SearchOutlined,
 } from '@ant-design/icons';
 import { useAuthContext } from '../hooks/AuthProvider.jsx';
 import request from '../api/index.js';
 import SidebarMenu from './SidebarMenu.jsx';
+import { formatDateTime } from '../utils/dateUtils.js';
 import './AppLayout.css';
+
+const { Search } = Input;
 
 const ICON_MAP = {
   HomeOutlined,
@@ -74,6 +84,13 @@ export default function AppLayout() {
   const [statsVisible, setStatsVisible] = useState(true); // 统计卡片显示/隐藏状态
   const [showStatsToggle, setShowStatsToggle] = useState(false); // 是否显示统计切换按钮
   const userMenuRef = useRef(null);
+  const [notificationDrawerVisible, setNotificationDrawerVisible] = useState(false);
+  const [notifications, setNotifications] = useState([]);
+  const [filteredNotifications, setFilteredNotifications] = useState([]);
+  const [notificationLoading, setNotificationLoading] = useState(false);
+  const [notificationActiveTab, setNotificationActiveTab] = useState('all');
+  const [notificationSearchKeyword, setNotificationSearchKeyword] = useState('');
+  const [unreadCount, setUnreadCount] = useState(0);
 
   const sortMenus = useCallback((menus = []) => {
     return [...menus].sort((a, b) => {
@@ -188,6 +205,73 @@ export default function AppLayout() {
     fetchMenus();
   }, [fetchMenus]);
 
+  // 通知类型配置
+  const notificationTypes = useMemo(() => ({
+    info: { icon: <InfoCircleOutlined />, color: '#3f8cff', text: '信息' },
+    success: { icon: <CheckCircleOutlined />, color: '#22c55e', text: '成功' },
+    warning: { icon: <WarningOutlined />, color: '#fb923c', text: '警告' },
+    error: { icon: <CloseCircleOutlined />, color: '#ef4444', text: '错误' },
+  }), []);
+
+  // 加载通知列表
+  const loadNotifications = useCallback(async () => {
+    setNotificationLoading(true);
+    try {
+      // 这里应该调用实际的通知API
+      // const res = await request.get('/notifications');
+      // 模拟数据
+      const mockData = [
+        {
+          id: 1,
+          title: '系统更新通知',
+          content: '系统将于今晚22:00进行维护更新，预计持续2小时。',
+          type: 'info',
+          read: false,
+          createTime: new Date().toISOString(),
+        },
+        {
+          id: 2,
+          title: '密码修改成功',
+          content: '您的密码已成功修改，如非本人操作，请立即联系管理员。',
+          type: 'success',
+          read: false,
+          createTime: new Date(Date.now() - 3600000).toISOString(),
+        },
+        {
+          id: 3,
+          title: '登录异常警告',
+          content: '检测到您的账号在异常地点登录，请确认是否为本人操作。',
+          type: 'warning',
+          read: true,
+          createTime: new Date(Date.now() - 7200000).toISOString(),
+        },
+        {
+          id: 4,
+          title: '权限变更通知',
+          content: '您的角色权限已更新，请重新登录以生效。',
+          type: 'info',
+          read: true,
+          createTime: new Date(Date.now() - 86400000).toISOString(),
+        },
+      ];
+      
+      setNotifications(mockData);
+      setFilteredNotifications(mockData);
+      setUnreadCount(mockData.filter(n => !n.read).length);
+    } catch (error) {
+      console.error('loadNotifications error:', error);
+    } finally {
+      setNotificationLoading(false);
+    }
+  }, []);
+
+  // 初始加载通知数据（用于显示未读数量）
+  useEffect(() => {
+    if (token) {
+      loadNotifications();
+    }
+  }, [token, loadNotifications]);
+
   const allowedPaths = useMemo(() => {
     const paths = [];
     const traverse = (items = []) => {
@@ -288,6 +372,86 @@ export default function AppLayout() {
 
     return items;
   }, [currentBreadcrumb, navigate]);
+
+  // 打开通知抽屉时加载通知
+  useEffect(() => {
+    if (notificationDrawerVisible) {
+      loadNotifications();
+    }
+  }, [notificationDrawerVisible, loadNotifications]);
+
+  // 筛选通知
+  useEffect(() => {
+    let filtered = [...notifications];
+
+    // 按标签筛选
+    if (notificationActiveTab === 'unread') {
+      filtered = filtered.filter(n => !n.read);
+    } else if (notificationActiveTab !== 'all') {
+      filtered = filtered.filter(n => n.type === notificationActiveTab);
+    }
+
+    // 按关键词搜索
+    if (notificationSearchKeyword) {
+      const keyword = notificationSearchKeyword.toLowerCase();
+      filtered = filtered.filter(n => 
+        n.title.toLowerCase().includes(keyword) ||
+        n.content.toLowerCase().includes(keyword)
+      );
+    }
+
+    setFilteredNotifications(filtered);
+  }, [notifications, notificationActiveTab, notificationSearchKeyword]);
+
+  // 标记为已读
+  const markNotificationAsRead = useCallback(async (id) => {
+    try {
+      // const res = await request.put(`/notifications/${id}/read`);
+      setNotifications(prev => 
+        prev.map(n => n.id === id ? { ...n, read: true } : n)
+      );
+      setUnreadCount(prev => Math.max(0, prev - 1));
+    } catch (error) {
+      console.error('markNotificationAsRead error:', error);
+    }
+  }, []);
+
+  // 标记全部为已读
+  const markAllNotificationsAsRead = useCallback(async () => {
+    try {
+      // const res = await request.put('/notifications/read-all');
+      setNotifications(prev => prev.map(n => ({ ...n, read: true })));
+      setUnreadCount(0);
+    } catch (error) {
+      console.error('markAllNotificationsAsRead error:', error);
+    }
+  }, []);
+
+  // 删除通知
+  const deleteNotification = useCallback(async (id) => {
+    try {
+      // const res = await request.delete(`/notifications/${id}`);
+      setNotifications(prev => {
+        const deleted = prev.find(n => n.id === id);
+        if (deleted && !deleted.read) {
+          setUnreadCount(prev => Math.max(0, prev - 1));
+        }
+        return prev.filter(n => n.id !== id);
+      });
+    } catch (error) {
+      console.error('deleteNotification error:', error);
+    }
+  }, []);
+
+  // 清空已读通知
+  const clearReadNotifications = useCallback(async () => {
+    try {
+      // const res = await request.delete('/notifications/read');
+      setNotifications(prev => prev.filter(n => !n.read));
+    } catch (error) {
+      console.error('clearReadNotifications error:', error);
+    }
+  }, []);
 
   // 点击外部区域关闭下拉菜单
   useEffect(() => {
@@ -499,12 +663,13 @@ export default function AppLayout() {
               )}
               
               {/* 通知按钮 */}
-              <Badge count={0} size="small">
+              <Badge count={unreadCount} size="small" offset={[-2, 2]}>
                 <Button
                   type="text"
                   icon={<BellOutlined />}
                   className="toolbar-btn-icon"
                   title="通知"
+                  onClick={() => setNotificationDrawerVisible(true)}
                 />
               </Badge>
 
@@ -555,6 +720,157 @@ export default function AppLayout() {
           </PageToolbarContext.Provider>
         </section>
       </main>
+
+      {/* 通知中心抽屉 */}
+      <Drawer
+        title={
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <BellOutlined />
+              <span>通知中心</span>
+              {unreadCount > 0 && (
+                <Badge count={unreadCount} size="small" style={{ marginLeft: '8px' }} />
+              )}
+            </div>
+            <Space>
+              {unreadCount > 0 && (
+                <Button 
+                  type="text" 
+                  size="small"
+                  icon={<ReadOutlined />} 
+                  onClick={markAllNotificationsAsRead}
+                >
+                  全部已读
+                </Button>
+              )}
+              <Popconfirm
+                title="确定要清空所有已读通知吗？"
+                onConfirm={clearReadNotifications}
+                okText="确定"
+                cancelText="取消"
+              >
+                <Button type="text" size="small" danger icon={<DeleteOutlined />}>
+                  清空已读
+                </Button>
+              </Popconfirm>
+            </Space>
+          </div>
+        }
+        placement="right"
+        size={480}
+        open={notificationDrawerVisible}
+        onClose={() => setNotificationDrawerVisible(false)}
+        className="notification-drawer"
+      >
+        <div className="notification-drawer-content">
+          <Search
+            placeholder="搜索通知标题或内容"
+            allowClear
+            prefix={<SearchOutlined />}
+            value={notificationSearchKeyword}
+            onChange={(e) => setNotificationSearchKeyword(e.target.value)}
+            className="notification-search-input"
+          />
+          
+          <Tabs
+            activeKey={notificationActiveTab}
+            onChange={setNotificationActiveTab}
+            items={[
+              { key: 'all', label: `全部 (${notifications.length})` },
+              { key: 'unread', label: `未读 (${unreadCount})` },
+              { key: 'info', label: '信息' },
+              { key: 'success', label: '成功' },
+              { key: 'warning', label: '警告' },
+              { key: 'error', label: '错误' },
+            ]}
+          />
+
+          <List
+            loading={notificationLoading}
+            dataSource={filteredNotifications}
+            locale={{ emptyText: <Empty description="暂无通知" /> }}
+            style={{ flex: 1, overflow: 'auto' }}
+            renderItem={(item) => {
+              const typeConfig = notificationTypes[item.type] || notificationTypes.info;
+              return (
+                <List.Item
+                  className={item.read ? 'notification-item-read' : 'notification-item-unread'}
+                  style={{
+                    padding: '12px',
+                    borderBottom: '1px solid var(--border-light)',
+                    backgroundColor: item.read ? 'transparent' : 'var(--info-bg)',
+                    borderLeft: item.read ? 'none' : `3px solid ${typeConfig.color}`,
+                  }}
+                  actions={[
+                    !item.read && (
+                      <Button
+                        type="text"
+                        size="small"
+                        icon={<ReadOutlined />}
+                        onClick={() => markNotificationAsRead(item.id)}
+                      >
+                        已读
+                      </Button>
+                    ),
+                    <Popconfirm
+                      title="确定要删除这条通知吗？"
+                      onConfirm={() => deleteNotification(item.id)}
+                      okText="确定"
+                      cancelText="取消"
+                    >
+                      <Button
+                        type="text"
+                        size="small"
+                        danger
+                        icon={<DeleteOutlined />}
+                      >
+                        删除
+                      </Button>
+                    </Popconfirm>,
+                  ].filter(Boolean)}
+                >
+                  <List.Item.Meta
+                    avatar={
+                      <div
+                        style={{
+                          fontSize: '1.5rem',
+                          color: typeConfig.color,
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          width: '40px',
+                          height: '40px',
+                          borderRadius: 'var(--radius-sm)',
+                          backgroundColor: 'var(--bg-tertiary)',
+                        }}
+                      >
+                        {typeConfig.icon}
+                      </div>
+                    }
+                    title={
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                        {!item.read && <Badge dot style={{ marginRight: '4px' }} />}
+                        <span style={{ fontWeight: 600 }}>{item.title}</span>
+                        <Tag color={typeConfig.color} style={{ fontSize: '12px' }}>
+                          {typeConfig.text}
+                        </Tag>
+                      </div>
+                    }
+                    description={
+                      <div>
+                        <div style={{ marginBottom: '4px', lineHeight: 1.6 }}>{item.content}</div>
+                        <div style={{ fontSize: '12px', color: 'var(--text-tertiary)' }}>
+                          {formatDateTime(item.createTime)}
+                        </div>
+                      </div>
+                    }
+                  />
+                </List.Item>
+              );
+            }}
+          />
+        </div>
+      </Drawer>
     </div>
   );
 }

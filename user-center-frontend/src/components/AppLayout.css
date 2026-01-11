@@ -538,3 +538,147 @@
 .content::-webkit-scrollbar-thumb:hover {
   background: rgba(148, 163, 184, 0.5);
 }
+
+/* ==================== 通知抽屉样式 ==================== */
+.notification-drawer .ant-drawer-header {
+  border-bottom: 1px solid var(--border-light);
+  padding: var(--spacing-md) var(--spacing-lg);
+}
+
+.notification-drawer .ant-drawer-title {
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  color: var(--text-primary);
+  font-family: var(--font-family);
+}
+
+.notification-drawer .ant-drawer-body {
+  padding: var(--spacing-md);
+  display: flex;
+  flex-direction: column;
+  height: calc(100% - 55px);
+}
+
+.notification-drawer .ant-list-item {
+  transition: all 0.2s ease;
+  border-radius: var(--radius-sm);
+  margin-bottom: var(--spacing-xs);
+}
+
+.notification-drawer .ant-list-item:hover {
+  background-color: var(--bg-tertiary);
+}
+
+.notification-item-unread {
+  background-color: var(--info-bg) !important;
+}
+
+.notification-item-read {
+  opacity: 0.8;
+}
+
+.notification-drawer .ant-tabs {
+  flex-shrink: 0;
+}
+
+.notification-drawer .ant-tabs-content-holder {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.notification-drawer .ant-tabs-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.notification-drawer .ant-tabs-tabpane {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.notification-drawer .ant-list {
+  flex: 1;
+  overflow-y: auto;
+}
+
+/* 通知抽屉内容区域 */
+.notification-drawer-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  height: 100%;
+}
+
+/* 通知搜索框样式 */
+.notification-drawer .notification-search-input {
+  width: 100%;
+  flex-shrink: 0;
+}
+
+/* 移除 Search 组件外层容器的边框 */
+.notification-drawer .notification-search-input .ant-input-group-wrapper,
+.notification-drawer .notification-search-input .ant-input-group,
+.notification-drawer .notification-search-input .ant-input-wrapper {
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+/* 只保留输入框本身的边框 */
+.notification-drawer .notification-search-input .ant-input {
+  border-radius: var(--radius-md);
+  border: solid 0.063rem var(--border-color) !important;
+  box-shadow: var(--shadow-sm);
+  height: 3rem;
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  padding: 0 1rem;
+  font-family: var(--font-family);
+  transition: all 0.2s ease;
+}
+
+.notification-drawer .notification-search-input .ant-input:hover {
+  border-color: var(--primary-color) !important;
+}
+
+.notification-drawer .notification-search-input .ant-input:focus,
+.notification-drawer .notification-search-input .ant-input-focused {
+  border-color: var(--primary-color) !important;
+  box-shadow: 0rem 0.063rem 0.13rem rgba(63, 140, 255, 0.3);
+}
+
+.notification-drawer .notification-search-input .ant-input::placeholder {
+  color: var(--text-tertiary);
+}
+
+/* 搜索按钮样式 */
+.notification-drawer .notification-search-input .ant-input-search-button {
+  height: 3rem;
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  border: solid 0.063rem var(--border-color) !important;
+  border-left: none !important;
+  box-shadow: var(--shadow-sm);
+  background-color: var(--bg-primary);
+}
+
+.notification-drawer .notification-search-input .ant-input-search-button:hover {
+  border-color: var(--primary-color) !important;
+  background-color: var(--primary-color);
+  color: white;
+}
+
+.notification-drawer .notification-search-input .ant-input-group-addon {
+  background-color: transparent;
+  border: none;
+  padding: 0;
+}
+
+.notification-drawer .notification-search-input .anticon-search {
+  color: var(--text-tertiary);
+  font-size: var(--font-size-md);
+}
