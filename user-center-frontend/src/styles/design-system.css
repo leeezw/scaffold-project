@@ -396,36 +396,415 @@
   font-family: var(--font-family);
 }
 
+/* ==================== 统一模态框样式 ==================== */
 .ant-modal {
-  font-family: var(--font-family);
+  font-family: 'PingFang SC', 'PingFang TC', 'PingFang HK', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
 }
 
 .ant-modal-content {
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-lg);
-  border: 1px solid var(--border-color);
+  border-radius: 0.88rem; /* 与表单一致 */
+  box-shadow: 0rem 0.38rem 3.63rem rgba(196, 203, 214, 0.1); /* 与设计系统一致 */
+  border: solid 0.063rem #d8e0f0; /* 与表单一致 */
+  overflow: hidden;
 }
 
 .ant-modal-header {
-  border-bottom: 1px solid var(--border-light);
-  padding: var(--spacing-lg);
-  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  border-bottom: 1px solid #e2e8f0; /* 与设计系统一致 */
+  padding: var(--spacing-md) var(--spacing-lg); /* 与表单一致 */
+  border-radius: 0.88rem 0.88rem 0 0; /* 与表单一致 */
+  background-color: #ffffff;
 }
 
 .ant-modal-title {
-  font-size: var(--font-size-lg);
+  font-size: var(--font-size-lg); /* 20px */
   font-weight: 700;
-  color: var(--text-primary);
-  font-family: var(--font-family);
+  color: #0a1629; /* 与设计系统一致 */
+  font-family: 'PingFang SC', 'PingFang TC', 'PingFang HK', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  line-height: 1.5;
+}
+
+.ant-modal-close {
+  top: var(--spacing-md);
+  right: var(--spacing-lg);
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.5rem;
+  transition: all 0.2s ease;
+}
+
+.ant-modal-close:hover {
+  background-color: #f8fafc;
+  color: #0a1629;
+}
+
+.ant-modal-close-x {
+  width: 14px;
+  height: 14px;
+  font-size: 14px;
+  line-height: 2rem;
 }
 
 .ant-modal-body {
-  padding: var(--spacing-lg);
+  padding: var(--spacing-md) var(--spacing-lg); /* 与表单一致 */
+  font-family: 'PingFang SC', 'PingFang TC', 'PingFang HK', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  font-size: var(--font-size-sm); /* 14px */
+  color: #0a1629;
+  line-height: 1.5;
 }
 
 .ant-modal-footer {
-  border-top: 1px solid var(--border-light);
+  border-top: 1px solid #e2e8f0; /* 与设计系统一致 */
+  padding: var(--spacing-md) var(--spacing-lg); /* 与表单一致 */
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing-md);
+}
+
+.ant-modal-footer .ant-btn {
+  height: 2.75rem; /* 与表单一致 */
+  padding: 0 1.5rem; /* 与表单一致 */
+  border-radius: 0.88rem; /* 与表单一致 */
+  font-size: 1rem; /* 与表单一致 */
+  font-weight: 700;
+  font-family: 'PingFang SC', 'PingFang TC', 'PingFang HK', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+}
+
+.ant-modal-footer .ant-btn-primary {
+  background-color: #3f8cff; /* 与表单一致 */
+  border-color: #3f8cff;
+  box-shadow: 0rem 0.38rem 0.75rem rgba(63, 140, 255, 0.26); /* 与表单一致 */
+}
+
+.ant-modal-footer .ant-btn-primary:hover {
+  background-color: #2e6fd9; /* 与表单一致 */
+  border-color: #2e6fd9;
+  box-shadow: 0rem 0.5rem 1rem rgba(63, 140, 255, 0.35); /* 与表单一致 */
+}
+
+.ant-modal-footer .ant-btn-default {
+  background-color: transparent;
+  color: #7d8592; /* 与表单一致 */
+  border: 1px solid #d8e0f0; /* 与表单一致 */
+}
+
+.ant-modal-footer .ant-btn-default:hover {
+  background-color: #f8f9fa;
+  border-color: #3f8cff;
+  color: #3f8cff;
+}
+
+/* ==================== 统一右侧弹出框样式 ==================== */
+.ant-drawer {
+  font-family: 'PingFang SC', 'PingFang TC', 'PingFang HK', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+}
+
+.ant-drawer-content-wrapper {
+  box-shadow: -0.38rem 0 3.63rem rgba(196, 203, 214, 0.1);
+}
+
+.ant-drawer-content {
+  border-radius: 0.88rem 0 0 0.88rem; /* 左侧圆角 */
+  border-left: solid 0.063rem #d8e0f0; /* 与表单一致 */
+}
+
+.ant-drawer-header {
+  border-bottom: 1px solid #e2e8f0; /* 与设计系统一致 */
+  padding: var(--spacing-md) var(--spacing-lg); /* 与表单一致 */
+  border-radius: 0.88rem 0 0 0; /* 左上角圆角 */
+  background-color: #ffffff;
+}
+
+.ant-drawer-title {
+  font-size: var(--font-size-lg); /* 20px */
+  font-weight: 700;
+  color: #0a1629; /* 与设计系统一致 */
+  font-family: 'PingFang SC', 'PingFang TC', 'PingFang HK', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  line-height: 1.5;
+}
+
+.ant-drawer-close {
+  top: var(--spacing-md);
+  right: var(--spacing-lg);
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.5rem;
+  transition: all 0.2s ease;
+}
+
+.ant-drawer-close:hover {
+  background-color: #f8fafc;
+  color: #0a1629;
+}
+
+.ant-drawer-body {
+  padding: var(--spacing-md) var(--spacing-lg); /* 与表单一致 */
+  font-family: 'PingFang SC', 'PingFang TC', 'PingFang HK', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  font-size: var(--font-size-sm); /* 14px */
+  color: #0a1629;
+  line-height: 1.5;
+}
+
+.ant-drawer-footer {
+  border-top: 1px solid #e2e8f0; /* 与设计系统一致 */
+  padding: var(--spacing-md) var(--spacing-lg); /* 与表单一致 */
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing-md);
+}
+
+.ant-drawer-footer .ant-btn {
+  height: 2.75rem; /* 与表单一致 */
+  padding: 0 1.5rem; /* 与表单一致 */
+  border-radius: 0.88rem; /* 与表单一致 */
+  font-size: 1rem; /* 与表单一致 */
+  font-weight: 700;
+  font-family: 'PingFang SC', 'PingFang TC', 'PingFang HK', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+}
+
+.ant-drawer-footer .ant-btn-primary {
+  background-color: #3f8cff; /* 与表单一致 */
+  border-color: #3f8cff;
+  box-shadow: 0rem 0.38rem 0.75rem rgba(63, 140, 255, 0.26); /* 与表单一致 */
+}
+
+.ant-drawer-footer .ant-btn-primary:hover {
+  background-color: #2e6fd9; /* 与表单一致 */
+  border-color: #2e6fd9;
+  box-shadow: 0rem 0.5rem 1rem rgba(63, 140, 255, 0.35); /* 与表单一致 */
+}
+
+.ant-drawer-footer .ant-btn-default {
+  background-color: transparent;
+  color: #7d8592; /* 与表单一致 */
+  border: 1px solid #d8e0f0; /* 与表单一致 */
+}
+
+.ant-drawer-footer .ant-btn-default:hover {
+  background-color: #f8f9fa;
+  border-color: #3f8cff;
+  color: #3f8cff;
+}
+
+/* ==================== 统一消息提示样式 ==================== */
+.ant-message {
+  font-family: 'PingFang SC', 'PingFang TC', 'PingFang HK', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  top: 1.5rem;
+  z-index: 1010;
+}
+
+.ant-message-notice {
+  margin-bottom: var(--spacing-sm);
+}
+
+.ant-message-notice-content {
+  border-radius: 0.88rem; /* 与表单一致 */
+  box-shadow: 0rem 0.38rem 3.63rem rgba(196, 203, 214, 0.1);
+  border: solid 0.063rem #d8e0f0; /* 与表单一致 */
+  background-color: #ffffff;
+  padding: var(--spacing-sm) var(--spacing-md);
+  font-size: var(--font-size-sm); /* 14px */
+  color: #0a1629;
+  line-height: 1.5;
+  min-height: 2.75rem; /* 与按钮高度一致 */
+  display: flex;
+  align-items: center;
+}
+
+.ant-message-success .anticon {
+  color: #22c55e; /* 成功色 */
+}
+
+.ant-message-error .anticon {
+  color: #ef4444; /* 错误色 */
+}
+
+.ant-message-warning .anticon {
+  color: #fb923c; /* 警告色 */
+}
+
+.ant-message-info .anticon {
+  color: #3f8cff; /* 信息色 */
+}
+
+.ant-message-loading .anticon {
+  color: #3f8cff; /* 加载色 */
+}
+
+/* ==================== 统一通知样式 ==================== */
+.ant-notification {
+  font-family: 'PingFang SC', 'PingFang TC', 'PingFang HK', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  top: 1.5rem;
+  right: 1.5rem;
+  z-index: 1010;
+}
+
+.ant-notification-notice {
+  border-radius: 0.88rem; /* 与表单一致 */
+  box-shadow: 0rem 0.38rem 3.63rem rgba(196, 203, 214, 0.1);
+  border: solid 0.063rem #d8e0f0; /* 与表单一致 */
+  background-color: #ffffff;
   padding: var(--spacing-md) var(--spacing-lg);
+  margin-bottom: var(--spacing-sm);
+}
+
+.ant-notification-notice-message {
+  font-size: var(--font-size-lg); /* 20px */
+  font-weight: 700;
+  color: #0a1629; /* 与设计系统一致 */
+  font-family: 'PingFang SC', 'PingFang TC', 'PingFang HK', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  line-height: 1.5;
+  margin-bottom: var(--spacing-xs);
+}
+
+.ant-notification-notice-description {
+  font-size: var(--font-size-sm); /* 14px */
+  color: #7d8592; /* 与设计系统一致 */
+  font-family: 'PingFang SC', 'PingFang TC', 'PingFang HK', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  line-height: 1.5;
+}
+
+.ant-notification-notice-icon {
+  font-size: 1.5rem;
+  margin-right: var(--spacing-md);
+}
+
+.ant-notification-notice-icon-success {
+  color: #22c55e; /* 成功色 */
+}
+
+.ant-notification-notice-icon-error {
+  color: #ef4444; /* 错误色 */
+}
+
+.ant-notification-notice-icon-warning {
+  color: #fb923c; /* 警告色 */
+}
+
+.ant-notification-notice-icon-info {
+  color: #3f8cff; /* 信息色 */
+}
+
+.ant-notification-notice-close {
+  top: var(--spacing-md);
+  right: var(--spacing-lg);
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 0.5rem;
+  transition: all 0.2s ease;
+}
+
+.ant-notification-notice-close:hover {
+  background-color: #f8fafc;
+  color: #0a1629;
+}
+
+/* ==================== 统一气泡卡片样式 ==================== */
+.ant-popover {
+  font-family: 'PingFang SC', 'PingFang TC', 'PingFang HK', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+}
+
+.ant-popover-inner {
+  border-radius: 0.88rem; /* 与表单一致 */
+  box-shadow: 0rem 0.38rem 3.63rem rgba(196, 203, 214, 0.1);
+  border: solid 0.063rem #d8e0f0; /* 与表单一致 */
+  background-color: #ffffff;
+  padding: var(--spacing-xs) 0;
+}
+
+.ant-popover-inner-content {
+  padding: var(--spacing-sm) var(--spacing-md);
+  font-size: var(--font-size-sm); /* 14px */
+  color: #0a1629;
+  font-family: 'PingFang SC', 'PingFang TC', 'PingFang HK', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  line-height: 1.5;
+}
+
+.ant-popover-title {
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-bottom: 1px solid #e2e8f0; /* 与设计系统一致 */
+  font-size: var(--font-size-sm); /* 14px */
+  font-weight: 700;
+  color: #0a1629;
+  font-family: 'PingFang SC', 'PingFang TC', 'PingFang HK', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+}
+
+.ant-popover-arrow {
+  display: none; /* 隐藏箭头，使用边框代替 */
+}
+
+/* ==================== 统一工具提示样式 ==================== */
+.ant-tooltip {
+  font-family: 'PingFang SC', 'PingFang TC', 'PingFang HK', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+}
+
+.ant-tooltip-inner {
+  border-radius: 0.88rem; /* 与表单一致 */
+  box-shadow: 0rem 0.38rem 3.63rem rgba(196, 203, 214, 0.1);
+  border: solid 0.063rem #d8e0f0; /* 与表单一致 */
+  background-color: #0a1629; /* 深色背景 */
+  color: #ffffff;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  font-size: var(--font-size-xs); /* 12px */
+  font-family: 'PingFang SC', 'PingFang TC', 'PingFang HK', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  line-height: 1.5;
+  min-height: 1.75rem;
+}
+
+.ant-tooltip-arrow {
+  display: none; /* 隐藏箭头 */
+}
+
+/* ==================== 统一下拉菜单样式（已存在，优化） ==================== */
+.ant-dropdown {
+  border-radius: 0.88rem; /* 与表单一致 */
+  box-shadow: 0rem 0.38rem 3.63rem rgba(196, 203, 214, 0.1);
+  border: solid 0.063rem #d8e0f0; /* 与表单一致 */
+  padding: var(--spacing-xs) 0;
+  background-color: #ffffff;
+}
+
+.ant-dropdown-menu {
+  border-radius: 0.88rem; /* 与表单一致 */
+  box-shadow: none;
+  border: none;
+  padding: var(--spacing-xs) 0;
+  background-color: transparent;
+}
+
+.ant-dropdown-menu-item {
+  font-size: var(--font-size-sm); /* 14px */
+  color: #0a1629;
+  font-family: 'PingFang SC', 'PingFang TC', 'PingFang HK', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  padding: var(--spacing-sm) var(--spacing-md);
+  min-height: 2.5rem;
+  line-height: 1.5;
+  transition: all 0.2s ease;
+}
+
+.ant-dropdown-menu-item:hover {
+  background-color: #f8fafc;
+  color: #3f8cff;
+}
+
+.ant-dropdown-menu-item-selected {
+  background-color: #e8f2ff; /* 选中背景 */
+  color: #3f8cff;
+  font-weight: 600;
+}
+
+.ant-dropdown-menu-item-disabled {
+  color: #cbd5e1;
+  cursor: not-allowed;
+}
+
+.ant-dropdown-menu-item-disabled:hover {
+  background-color: transparent;
+  color: #cbd5e1;
+}
+
+.ant-dropdown-menu-item-divider {
+  background-color: #e2e8f0; /* 与设计系统一致 */
+  margin: var(--spacing-xs) 0;
 }
 
 .ant-form {
