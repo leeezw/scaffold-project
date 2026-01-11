@@ -18,7 +18,8 @@ import {
   FileTextOutlined,
   MenuFoldOutlined,
   MenuUnfoldOutlined,
-  UpOutlined
+  UpOutlined,
+  ProfileOutlined,
 } from '@ant-design/icons';
 import { useAuthContext } from '../hooks/AuthProvider.jsx';
 import request from '../api/index.js';
@@ -203,16 +204,27 @@ export default function AppLayout() {
     return paths;
   }, [menuTree]);
 
+  // 允许访问的公共路径（不在菜单树中但应该允许访问的页面）
+  const publicPaths = useMemo(() => [
+    '/profile',           // 个人中心
+    '/notifications',      // 通知中心
+    '/components',         // 组件展示
+  ], []);
+
   useEffect(() => {
     if (!token || menuLoading || allowedPaths.length === 0) {
       return;
     }
     const currentPath = location.pathname;
+    // 检查是否是公共路径
+    const isPublicPath = publicPaths.some(path => currentPath === path || currentPath.startsWith(`${path}/`));
+    // 检查是否在允许的路径中
     const matched = allowedPaths.some(path => currentPath === path || currentPath.startsWith(`${path}/`));
-    if (!matched) {
+    // 如果是公共路径或在允许的路径中，则不重定向
+    if (!isPublicPath && !matched) {
       navigate(allowedPaths[0], { replace: true });
     }
-  }, [allowedPaths, location.pathname, menuLoading, navigate, token]);
+  }, [allowedPaths, location.pathname, menuLoading, navigate, token, publicPaths]);
 
   const currentBreadcrumb = useMemo(() => {
     const currentPath = location.pathname;
@@ -234,6 +246,9 @@ export default function AppLayout() {
       '/roles': '管理系统角色信息、权限配置',
       '/permissions': '管理系统权限配置、菜单管理',
       '/sessions': '管理系统用户会话、在线状态',
+      '/profile': '管理您的个人信息和账户设置',
+      '/notifications': '查看和管理系统通知消息',
+      '/components': '查看项目中所有可用的组件及其使用示例',
     };
     
     if (matched) {
@@ -367,6 +382,20 @@ export default function AppLayout() {
       className: 'user-menu-divider',
     },
     {
+      key: 'profile',
+      label: (
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <ProfileOutlined />
+          <span>个人中心</span>
+        </div>
+      ),
+      className: 'user-menu-item',
+    },
+    {
+      type: 'divider',
+      className: 'user-menu-divider',
+    },
+    {
       key: 'logout',
       label: (
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -484,7 +513,9 @@ export default function AppLayout() {
                 menu={{ 
                   items: userMenuItems,
                   onClick: ({ key }) => {
-                    if (key === 'logout') {
+                    if (key === 'profile') {
+                      navigate('/profile');
+                    } else if (key === 'logout') {
                       handleLogout();
                     }
                   }
