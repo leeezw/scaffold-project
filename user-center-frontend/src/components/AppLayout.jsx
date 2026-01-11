@@ -15,7 +15,9 @@ import {
   SettingOutlined,
   SafetyOutlined,
   UserSwitchOutlined,
-  FileTextOutlined
+  FileTextOutlined,
+  MenuFoldOutlined,
+  MenuUnfoldOutlined
 } from '@ant-design/icons';
 import { useAuthContext } from '../hooks/AuthProvider.jsx';
 import request from '../api/index.js';
@@ -58,6 +60,7 @@ export default function AppLayout() {
   const [menuTree, setMenuTree] = useState([]);
   const [menuLoading, setMenuLoading] = useState(false);
   const [pathMetaMap, setPathMetaMap] = useState({});
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const userMenuRef = useRef(null);
 
   const sortMenus = useCallback((menus = []) => {
@@ -354,7 +357,7 @@ export default function AppLayout() {
   return (
     <div className="app-layout">
       {/* 左侧菜单栏 */}
-      <aside className="sidebar">
+      <aside className={`sidebar ${sidebarCollapsed ? 'sidebar-collapsed' : ''}`}>
         <div className="sidebar-content">
           {/* Logo 区域 */}
           <div className="sidebar-logo">
@@ -374,10 +377,20 @@ export default function AppLayout() {
                 U
               </div>
             </div>
-            <div className="logo-text">
-              <div className="logo-title">用户中心</div>
-              <div className="logo-subtitle">User Center</div>
-            </div>
+            {!sidebarCollapsed && (
+              <div className="logo-text">
+                <div className="logo-title">用户中心</div>
+                <div className="logo-subtitle">User Center</div>
+              </div>
+            )}
+            {/* 折叠按钮 */}
+            <Button
+              type="text"
+              icon={sidebarCollapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
+              onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
+              className="collapse-toggle-btn"
+              title={sidebarCollapsed ? "展开菜单" : "折叠菜单"}
+            />
           </div>
           
           <div style={{ flex: 1, width: '100%' }}>
@@ -386,23 +399,23 @@ export default function AppLayout() {
                 <Spin />
               </div>
             ) : menuTree.length > 0 ? (
-              <SidebarMenu items={menuTree} onItemClick={handleMenuClick} />
+              <SidebarMenu items={menuTree} onItemClick={handleMenuClick} collapsed={sidebarCollapsed} />
             ) : (
               <Empty
-                description="暂无可用菜单"
-                image={Empty.PRESENTED_IMAGE_SIMPLE}
+                description={sidebarCollapsed ? "" : "暂无可用菜单"}
+                image={sidebarCollapsed ? null : Empty.PRESENTED_IMAGE_SIMPLE}
                 style={{ padding: '24px 0' }}
               />
             )}
           </div>
           <div className="sidebar-footer">
-            <SidebarMenu items={[logoutItem]} onItemClick={handleMenuClick} />
+            <SidebarMenu items={[logoutItem]} onItemClick={handleMenuClick} collapsed={sidebarCollapsed} />
           </div>
         </div>
       </aside>
 
       {/* 主内容区 */}
-      <main className="main-content">
+      <main className={`main-content ${sidebarCollapsed ? 'main-content-collapsed' : ''}`}>
         <header className="toolbar">
           <div className="toolbar-content">
             {/* 左侧搜索框 */}

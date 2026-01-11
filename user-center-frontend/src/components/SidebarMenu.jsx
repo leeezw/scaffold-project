@@ -9,7 +9,7 @@ import './SidebarMenu.css';
  * @param {MenuItem[]} props.items - 菜单项列表
  * @param {Function} [props.onItemClick] - 菜单项点击回调
  */
-export default function SidebarMenu({ items = [], onItemClick }) {
+export default function SidebarMenu({ items = [], onItemClick, collapsed = false }) {
   const navigate = useNavigate();
   const location = useLocation();
   const [openKeys, setOpenKeys] = useState([]);
@@ -139,11 +139,12 @@ export default function SidebarMenu({ items = [], onItemClick }) {
     <Menu
       mode="inline"
       selectedKeys={selectedKeys}
-      openKeys={openKeys}
+      openKeys={collapsed ? [] : openKeys}
       onOpenChange={handleOpenChange}
       onClick={handleMenuClick}
       items={menuItems}
-      className="sidebar-menu"
+      className={`sidebar-menu ${collapsed ? 'sidebar-menu-collapsed' : ''}`}
+      inlineCollapsed={collapsed}
     />
   );
 }
