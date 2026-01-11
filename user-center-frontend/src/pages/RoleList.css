@@ -3,7 +3,7 @@
 .role-list-page {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-lg);
+  gap: var(--spacing-sm);
 }
 
 /* ==================== 统计卡片 ==================== */
@@ -26,19 +26,19 @@
 }
 
 .role-list-page .stats-grid .stat-card .ant-card-body {
-  padding: var(--spacing-lg) var(--spacing-xl);
+  padding: var(--spacing-md) var(--spacing-lg);
 }
 
 .role-list-page .stats-grid .stat-card .ant-statistic-title {
-  font-size: var(--font-size-sm);
+  font-size: var(--font-size-xs);
   color: var(--text-secondary);
-  font-weight: 600;
-  margin-bottom: var(--spacing-xs);
+  font-weight: 500;
+  margin-bottom: 0.25rem;
 }
 
 .role-list-page .stats-grid .stat-card .ant-statistic-content {
-  font-size: 1.75rem;
-  font-weight: 700;
+  font-size: 1.5rem;
+  font-weight: 600;
   color: var(--text-primary);
 }
 

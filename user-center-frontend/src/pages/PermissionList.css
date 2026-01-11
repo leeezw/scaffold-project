@@ -4,13 +4,14 @@
   display: flex;
   flex-direction: column;
   height: 100%;
+  gap: var(--spacing-xs);
 }
 
 /* ==================== 权限内容区域 ==================== */
 .permission-content {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: var(--spacing-lg);
+  gap: var(--spacing-sm);
   height: 100%;
 }
 

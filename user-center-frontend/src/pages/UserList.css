@@ -3,14 +3,15 @@
 .user-list-page {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-lg);
+  gap: var(--spacing-sm);
 }
 
 /* ==================== 统计卡片 ==================== */
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: var(--spacing-md);
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-xs);
 }
 
 .stats-grid .stat-card.ant-card {
@@ -26,19 +27,19 @@
 }
 
 .stats-grid .stat-card .ant-card-body {
-  padding: var(--spacing-lg) var(--spacing-xl);
+  padding: var(--spacing-md) var(--spacing-lg);
 }
 
 .stats-grid .stat-card .ant-statistic-title {
-  font-size: var(--font-size-sm);
+  font-size: var(--font-size-xs);
   color: var(--text-secondary);
-  font-weight: 600;
-  margin-bottom: var(--spacing-xs);
+  font-weight: 500;
+  margin-bottom: 0.25rem;
 }
 
 .stats-grid .stat-card .ant-statistic-content {
-  font-size: 1.75rem;
-  font-weight: 700;
+  font-size: 1.5rem;
+  font-weight: 600;
   color: var(--text-primary);
 }
 
@@ -279,8 +280,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-top: var(--spacing-lg);
-  padding-top: var(--spacing-lg);
+  margin-top: var(--spacing-sm);
+  padding-top: var(--spacing-sm);
   border-top: 1px solid var(--border-color);
 }
 
