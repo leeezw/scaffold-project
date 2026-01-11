@@ -459,7 +459,7 @@ export default function UserList() {
             title="用户总数"
             value={stats.total}
             prefix={<UserOutlined style={{ color: '#3f8cff' }} />}
-            valueStyle={{ color: '#0a1629' }}
+            styles={{ content: { color: '#0a1629' } }}
           />
         </Card>
         <Card className="stat-card">
@@ -467,7 +467,7 @@ export default function UserList() {
             title="已启用"
             value={stats.enabled}
             prefix={<CheckCircleOutlined style={{ color: '#22c55e' }} />}
-            valueStyle={{ color: '#0a1629' }}
+            styles={{ content: { color: '#0a1629' } }}
           />
         </Card>
         <Card className="stat-card">
@@ -475,7 +475,7 @@ export default function UserList() {
             title="已禁用"
             value={stats.disabled}
             prefix={<StopOutlined style={{ color: '#fb923c' }} />}
-            valueStyle={{ color: '#0a1629' }}
+            styles={{ content: { color: '#0a1629' } }}
           />
         </Card>
         <Card className="stat-card">
@@ -483,7 +483,7 @@ export default function UserList() {
             title="今日新增"
             value={stats.today}
             prefix={<PlusOutlined style={{ color: '#a855f7' }} />}
-            valueStyle={{ color: '#0a1629' }}
+            styles={{ content: { color: '#0a1629' } }}
           />
         </Card>
         </div>
@@ -604,7 +604,7 @@ export default function UserList() {
         width={600}
         className="user-form-modal"
         centered
-        destroyOnClose
+        destroyOnHidden
       >
         <UserForm
           key={editingUser ? `edit-${editingUser.id}` : 'add'}

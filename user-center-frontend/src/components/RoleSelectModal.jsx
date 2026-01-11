@@ -198,7 +198,7 @@ export default function RoleSelectModal({
       confirmLoading={submitting}
       className="role-select-modal"
       style={{ top: 40 }}
-      bodyStyle={{ maxHeight: 'calc(100vh - 200px)', overflow: 'hidden', display: 'flex', flexDirection: 'column' }}
+      styles={{ body: { maxHeight: 'calc(100vh - 200px)', overflow: 'hidden', display: 'flex', flexDirection: 'column' } }}
     >
       <div className="role-select-content">
         {loading ? (

@@ -1,9 +1,10 @@
-import { Form, Input, Select, Space, Button } from 'antd';
+import { Form, Input, Select, Space, Button, DatePicker } from 'antd';
 import { SearchOutlined, ReloadOutlined } from '@ant-design/icons';
-import DateRangePicker from './DateRangePicker.jsx';
+import dayjs from 'dayjs';
 import './TableSearchForm.css';
 
 const { Search } = Input;
+const { RangePicker } = DatePicker;
 
 /**
  * 表格搜索表单组件
@@ -107,11 +108,22 @@ export default function TableSearchForm({
 
           {showDateRange && (
             <Form.Item name="dateRange" className="search-form-item search-form-daterange">
-              <DateRangePicker
-                startTimeName={dateRangeStartName}
-                endTimeName={dateRangeEndName}
+              <RangePicker
                 placeholder={dateRangePlaceholder}
-                onChange={() => {
+                onChange={(dates) => {
+                  if (dates && dates.length === 2) {
+                    // 设置开始时间和结束时间到表单字段
+                    form.setFieldsValue({
+                      [dateRangeStartName]: dates[0] ? dates[0].startOf('day').format('YYYY-MM-DD HH:mm:ss') : null,
+                      [dateRangeEndName]: dates[1] ? dates[1].endOf('day').format('YYYY-MM-DD HH:mm:ss') : null,
+                    });
+                  } else {
+                    // 清空日期范围时，也清空对应的字段
+                    form.setFieldsValue({
+                      [dateRangeStartName]: null,
+                      [dateRangeEndName]: null,
+                    });
+                  }
                   setTimeout(() => form.submit(), 100);
                 }}
               />
