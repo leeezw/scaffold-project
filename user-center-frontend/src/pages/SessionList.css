@@ -3,77 +3,85 @@
 .session-list-page {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-xs);
-  /* 移除padding，使用父容器.content的padding来对齐顶部工具栏 */
+  gap: var(--spacing-md);
 }
 
-/* 统计卡片网格 */
-.stats-grid {
+/* ==================== 搜索区域 ==================== */
+.session-list-page .search-section {
+  background-color: var(--bg-primary);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-light);
+  padding: var(--spacing-md);
+}
+
+/* ==================== 统计卡片 ==================== */
+.session-list-page .stats-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: var(--spacing-xs);
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-sm);
   margin-bottom: var(--spacing-xs);
 }
 
-.stat-card {
+.session-list-page .stats-grid .stat-card.ant-card {
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
-  border: 1px solid var(--border-light);
+  border: 1px solid var(--border-color);
   transition: all var(--transition-base) var(--ease-out);
 }
 
-.stat-card:hover {
+.session-list-page .stats-grid .stat-card.ant-card:hover {
   box-shadow: var(--shadow-md);
   transform: translateY(-2px);
 }
 
-/* 筛选表单 */
-.filter-form {
+.session-list-page .stats-grid .stat-card .ant-card-body {
+  padding: var(--spacing-md) var(--spacing-lg);
+}
+
+.session-list-page .stats-grid .stat-card .ant-statistic-title {
+  font-size: var(--font-size-xs);
+  color: var(--text-secondary);
+  font-weight: 500;
+  margin-bottom: 0.25rem;
+}
+
+.session-list-page .stats-grid .stat-card .ant-statistic-content {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.session-list-page .stats-grid .stat-card .ant-statistic-content-prefix {
+  margin-right: var(--spacing-sm);
+}
+
+/* ==================== 筛选表单样式 ==================== */
+/* 搜索表单容器 */
+.session-list-page .search-section .session-search-form-wrapper {
   display: flex;
   align-items: center;
-  gap: var(--spacing-md);
+  gap: var(--spacing-sm);
+  flex-wrap: wrap;
+  width: 100%;
 }
 
-.filter-search-input {
-  width: 300px;
+.session-list-page .search-section .session-search-form-wrapper .table-search-form {
+  flex: 1;
+  min-width: 0;
 }
 
-/* 移除外层容器的边框 - 针对 ant-form-item-control-input */
-.filter-form .ant-form-item-control-input {
-  border: none !important;
-  box-shadow: none !important;
-  outline: none !important;
+.session-list-page .search-section .session-search-form-wrapper .user-select-wrapper {
+  flex-shrink: 0;
 }
 
-.filter-search-input .ant-input {
-  border-radius: 0.88rem; /* 与表单一致 */
-  border: solid 0.063rem #d8e0f0; /* 与表单一致 */
-  box-shadow: 0rem 0.063rem 0.13rem rgba(184, 200, 224, 0.22); /* 与表单一致 */
-  font-family: 'PingFang SC', 'PingFang TC', 'PingFang HK', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
-  font-size: 0.88rem; /* 与表单一致 */
-  height: 3rem !important; /* 与表单一致 */
-  color: #7d8592; /* 与表单一致 */
-  padding: 0 1rem; /* 与表单一致 */
-  line-height: 3rem;
-  transition: all 0.2s ease;
-}
-
-.filter-search-input .ant-input:hover {
-  border-color: #3f8cff; /* 与表单一致 */
-}
-
-.filter-search-input .ant-input:focus,
-.filter-search-input .ant-input-focused {
-  border-color: #3f8cff; /* 与表单一致 */
-  box-shadow: 0rem 0.063rem 0.13rem rgba(63, 140, 255, 0.3); /* 与表单一致 */
-}
-
-.filter-status-select {
+/* 筛选下拉框样式 - 统一为表单样式 */
+.session-list-page .search-section .filter-status-select {
   width: 200px;
   height: 3rem; /* 与表单一致 */
+  flex-shrink: 0;
 }
 
-.filter-status-select .ant-select-selector {
+.session-list-page .search-section .filter-status-select .ant-select-selector {
   border-radius: 0.88rem; /* 与表单一致 */
   border: solid 0.063rem #d8e0f0; /* 与表单一致 */
   box-shadow: 0rem 0.063rem 0.13rem rgba(184, 200, 224, 0.22); /* 与表单一致 */
@@ -85,20 +93,25 @@
   transition: all 0.2s ease;
 }
 
-.filter-status-select .ant-select-selection-item {
+.session-list-page .search-section .filter-status-select .ant-select-selection-item {
   line-height: 3rem;
   height: 3rem;
   font-size: 0.88rem; /* 与表单一致 */
   color: #7d8592; /* 与表单一致 */
 }
 
-.filter-status-select:hover .ant-select-selector {
+.session-list-page .search-section .filter-status-select:hover .ant-select-selector {
   border-color: #3f8cff; /* 与表单一致 */
 }
 
-.filter-status-select.ant-select-focused .ant-select-selector {
+.session-list-page .search-section .filter-status-select.ant-select-focused .ant-select-selector {
   border-color: #3f8cff; /* 与表单一致 */
   box-shadow: 0rem 0.063rem 0.13rem rgba(63, 140, 255, 0.3); /* 与表单一致 */
+}
+
+/* 表单项样式 */
+.session-list-page .search-section .search-form .ant-form-item {
+  margin-bottom: 0;
 }
 
 .session-info-cell {

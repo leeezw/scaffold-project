@@ -1,5 +1,5 @@
 import { useState, useRef, useCallback, useEffect } from 'react';
-import { Card, Statistic, Button, Space, Tag, Modal, Form, message, Input, Select, Tooltip } from 'antd';
+import { Card, Statistic, Button, Space, Tag, Modal, Form, message, Tooltip, Select, Input } from 'antd';
 import { 
   DesktopOutlined, 
   MobileOutlined,
@@ -11,7 +11,9 @@ import {
   SafetyCertificateOutlined,
 } from '@ant-design/icons';
 import request from '../api/index.js';
+import TableSearchForm from '../components/TableSearchForm.jsx';
 import ProTableV2 from '../components/ProTableV2.jsx';
+import { usePageToolbar } from '../components/AppLayout.jsx';
 import { formatDateTime } from '../utils/dateUtils.js';
 import './SessionList.css';
 
@@ -28,7 +30,16 @@ export default function SessionList() {
   const [revokeModalVisible, setRevokeModalVisible] = useState(false);
   const [revokeLoading, setRevokeLoading] = useState(false);
   const [revokeForm] = Form.useForm();
+  const { statsVisible, setStatsVisible, setShowStatsToggle } = usePageToolbar();
   const debounceTimerRef = useRef(null);
+  
+  // 组件挂载时显示统计切换按钮
+  useEffect(() => {
+    setShowStatsToggle(true);
+    return () => {
+      setShowStatsToggle(false);
+    };
+  }, [setShowStatsToggle]);
   
   const sessionStatusMap = {
     1: { text: '活跃', color: 'success' },
@@ -109,6 +120,12 @@ export default function SessionList() {
       }
       if (params.userId) {
         payload.userId = params.userId;
+      }
+      if (params.startTime) {
+        payload.startTime = params.startTime;
+      }
+      if (params.endTime) {
+        payload.endTime = params.endTime;
       }
       const res = await request.post('/auth/session/list', payload);
       if (res.code === 200 && res.data) {
@@ -354,31 +371,85 @@ export default function SessionList() {
   return (
     <div className="session-list-page">
       {/* 统计卡片 */}
-      <div className="stats-grid">
-        <Card className="stat-card">
-          <Statistic
-            title="Session总数"
-            value={stats.total}
-            prefix={<DesktopOutlined style={{ color: '#3f8cff' }} />}
-            valueStyle={{ color: '#0a1629' }}
+      {statsVisible && (
+        <div className="stats-grid">
+          <Card className="stat-card">
+            <Statistic
+              title="Session总数"
+              value={stats.total}
+              prefix={<DesktopOutlined style={{ color: '#3f8cff' }} />}
+              styles={{ content: { color: '#0a1629' } }}
+            />
+          </Card>
+          <Card className="stat-card">
+            <Statistic
+              title="活跃Session"
+              value={stats.active}
+              prefix={<GlobalOutlined style={{ color: '#22c55e' }} />}
+              styles={{ content: { color: '#0a1629' } }}
+            />
+          </Card>
+          <Card className="stat-card">
+            <Statistic
+              title="异常/下线"
+              value={stats.inactive}
+              prefix={<PoweroffOutlined style={{ color: '#f97316' }} />}
+              styles={{ content: { color: '#0a1629' } }}
+            />
+          </Card>
+        </div>
+      )}
+
+      {/* 搜索表单区域 */}
+      <div className="search-section">
+        <div className="session-search-form-wrapper">
+          <TableSearchForm
+            form={filterForm}
+            onFinish={async (values) => {
+              const newFilterParams = { ...values };
+              // 处理日期时间范围参数
+              if (values.dateRange) {
+                newFilterParams.startTime = values.startTime;
+                newFilterParams.endTime = values.endTime;
+                // 移除 dateRange 对象，避免发送到后端
+                delete newFilterParams.dateRange;
+              }
+              setFilterParams(newFilterParams);
+              actionRef.current?.reload();
+            }}
+            onKeywordChange={handleFilterChange}
+            config={{
+              showKeyword: true,
+              keywordPlaceholder: '搜索用户名、昵称、设备或Session Key',
+              showStatus: false,
+              showDateRange: true,
+              dateRangePlaceholder: ['创建开始时间', '创建结束时间'],
+              dateRangeStartName: 'startTime',
+              dateRangeEndName: 'endTime',
+            }}
           />
-        </Card>
-        <Card className="stat-card">
-          <Statistic
-            title="活跃Session"
-            value={stats.active}
-            prefix={<GlobalOutlined style={{ color: '#22c55e' }} />}
-            valueStyle={{ color: '#0a1629' }}
-          />
-        </Card>
-        <Card className="stat-card">
-          <Statistic
-            title="异常/下线"
-            value={stats.inactive}
-            prefix={<PoweroffOutlined style={{ color: '#f97316' }} />}
-            valueStyle={{ color: '#0a1629' }}
-          />
-        </Card>
+          <div className="user-select-wrapper">
+            <Form form={filterForm}>
+              <Form.Item name="userId" style={{ marginBottom: 0 }}>
+                <Select
+                  className='filter-status-select'
+                  placeholder="选择用户"
+                  allowClear
+                  showSearch
+                  optionFilterProp="children"
+                  onChange={() => filterForm.submit()}
+                  style={{ width: 200 }}
+                >
+                  {users.map(user => (
+                    <Select.Option key={user.id} value={user.id}>
+                      {user.nickname || user.username}
+                    </Select.Option>
+                  ))}
+                </Select>
+              </Form.Item>
+            </Form>
+          </div>
+        </div>
       </div>
 
       {/* 数据表格 */}
@@ -398,45 +469,6 @@ export default function SessionList() {
             >
               撤销Token
             </Button>
-          ),
-          filter: (
-            <Form
-              form={filterForm}
-              layout="inline"
-              onFinish={async (values) => {
-                const newFilterParams = { ...values };
-                setFilterParams(newFilterParams);
-                actionRef.current?.reload();
-              }}
-              className="filter-form"
-            >
-              <Form.Item name="keyword" style={{ marginBottom: 0 }}>
-                <Input
-                  className='filter-search-input'
-                  placeholder="搜索用户名、昵称、设备或Session Key"
-                  allowClear
-                  onChange={handleFilterChange}
-                  onPressEnter={() => filterForm.submit()}
-                />
-              </Form.Item>
-              <Form.Item name="userId" style={{ marginBottom: 0 }}>
-                <Select
-                  className='filter-status-select'
-                  placeholder="选择用户"
-                  allowClear
-                  showSearch
-                  optionFilterProp="children"
-                  onChange={() => filterForm.submit()}
-                  style={{ width: 200 }}
-                >
-                  {users.map(user => (
-                    <Select.Option key={user.id} value={user.id}>
-                      {user.nickname || user.username}
-                    </Select.Option>
-                  ))}
-                </Select>
-              </Form.Item>
-            </Form>
           ),
         }}
         params={filterParams}

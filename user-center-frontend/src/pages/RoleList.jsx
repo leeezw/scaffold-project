@@ -1,5 +1,5 @@
 import { useState, useRef, useCallback, useEffect } from 'react';
-import { Card, Statistic, Button, Space, Tag, Modal, Form, message, Input, Select, Drawer, Tree, Spin } from 'antd';
+import { Card, Statistic, Button, Space, Tag, Modal, Form, message, Drawer, Tree, Spin } from 'antd';
 import { 
   SafetyOutlined, 
   CheckCircleOutlined, 
@@ -11,7 +11,9 @@ import {
 } from '@ant-design/icons';
 import request from '../api/index.js';
 import RoleForm from '../components/RoleForm.jsx';
+import TableSearchForm from '../components/TableSearchForm.jsx';
 import ProTableV2 from '../components/ProTableV2.jsx';
+import { usePageToolbar } from '../components/AppLayout.jsx';
 import './RoleList.css';
 
 export default function RoleList() {
@@ -34,7 +36,16 @@ export default function RoleList() {
   const [grantTree, setGrantTree] = useState([]);
   const [grantCheckedKeys, setGrantCheckedKeys] = useState([]);
   const [grantRole, setGrantRole] = useState(null);
+  const { statsVisible, setStatsVisible, setShowStatsToggle } = usePageToolbar();
   const debounceTimerRef = useRef(null);
+  
+  // 组件挂载时显示统计切换按钮
+  useEffect(() => {
+    setShowStatsToggle(true);
+    return () => {
+      setShowStatsToggle(false);
+    };
+  }, [setShowStatsToggle]);
 
   // 防抖处理筛选
   const handleFilterChange = useCallback(() => {
@@ -108,6 +119,23 @@ export default function RoleList() {
         // 状态筛选
         if (params.status !== undefined && params.status !== 'all') {
           filteredList = filteredList.filter(item => item.status === params.status);
+        }
+        
+        // 日期范围筛选
+        if (params.startTime || params.endTime) {
+          filteredList = filteredList.filter(item => {
+            if (!item.createTime) return false;
+            const createTime = new Date(item.createTime).getTime();
+            if (params.startTime) {
+              const startTime = new Date(params.startTime).getTime();
+              if (createTime < startTime) return false;
+            }
+            if (params.endTime) {
+              const endTime = new Date(params.endTime).getTime();
+              if (createTime > endTime) return false;
+            }
+            return true;
+          });
         }
         
         // 返回 ProTableV2 期望的格式
@@ -458,31 +486,74 @@ export default function RoleList() {
   return (
     <div className="role-list-page">
       {/* 统计卡片 */}
-      <div className="stats-grid">
-        <Card className="stat-card">
-          <Statistic
-            title="角色总数"
-            value={stats.total}
-            prefix={<SafetyOutlined style={{ color: '#3f8cff' }} />}
-            valueStyle={{ color: '#0a1629' }}
-          />
-        </Card>
-        <Card className="stat-card">
-          <Statistic
-            title="已启用"
-            value={stats.enabled}
-            prefix={<CheckCircleOutlined style={{ color: '#22c55e' }} />}
-            valueStyle={{ color: '#0a1629' }}
-          />
-        </Card>
-        <Card className="stat-card">
-          <Statistic
-            title="已禁用"
-            value={stats.disabled}
-            prefix={<StopOutlined style={{ color: '#fb923c' }} />}
-            valueStyle={{ color: '#0a1629' }}
-          />
-        </Card>
+      {statsVisible && (
+        <div className="stats-grid">
+          <Card className="stat-card">
+            <Statistic
+              title="角色总数"
+              value={stats.total}
+              prefix={<SafetyOutlined style={{ color: '#3f8cff' }} />}
+              styles={{ content: { color: '#0a1629' } }}
+            />
+          </Card>
+          <Card className="stat-card">
+            <Statistic
+              title="已启用"
+              value={stats.enabled}
+              prefix={<CheckCircleOutlined style={{ color: '#22c55e' }} />}
+              styles={{ content: { color: '#0a1629' } }}
+            />
+          </Card>
+          <Card className="stat-card">
+            <Statistic
+              title="已禁用"
+              value={stats.disabled}
+              prefix={<StopOutlined style={{ color: '#fb923c' }} />}
+              styles={{ content: { color: '#0a1629' } }}
+            />
+          </Card>
+        </div>
+      )}
+
+      {/* 搜索表单区域 */}
+      <div className="search-section">
+        <TableSearchForm
+          form={filterForm}
+          initialValues={{ status: 'all' }}
+          onFinish={async (values) => {
+            // 当筛选条件变化时，更新筛选参数并触发表格刷新
+            const newFilterParams = { ...values };
+            // 处理 status 参数（如果存在且是 'all'，则移除）
+            if (newFilterParams.status === 'all') {
+              delete newFilterParams.status;
+            }
+            // 处理日期时间范围参数
+            if (values.dateRange) {
+              newFilterParams.startTime = values.startTime;
+              newFilterParams.endTime = values.endTime;
+              // 移除 dateRange 对象，避免发送到后端
+              delete newFilterParams.dateRange;
+            }
+            setFilterParams(newFilterParams);
+            // 触发表格刷新，ProTable 会将 filterParams 合并到 requestParams 中
+            actionRef.current?.reload();
+          }}
+          onKeywordChange={handleFilterChange}
+          config={{
+            showKeyword: true,
+            keywordPlaceholder: '搜索角色编码或名称',
+            showStatus: true,
+            statusOptions: [
+              { label: '全部', value: 'all' },
+              { label: '启用', value: 1 },
+              { label: '禁用', value: 0 },
+            ],
+            showDateRange: true,
+            dateRangePlaceholder: ['创建开始时间', '创建结束时间'],
+            dateRangeStartName: 'startTime',
+            dateRangeEndName: 'endTime',
+          }}
+        />
       </div>
 
       {/* 数据表格 */}
@@ -496,47 +567,6 @@ export default function RoleList() {
         search={false}
         pagination={false}
         toolbar={{
-          filter: (
-            <Form
-              form={filterForm}
-              layout="inline"
-              initialValues={{ status: 'all' }}
-              onFinish={async (values) => {
-                // 当筛选条件变化时，更新筛选参数并触发表格刷新
-                const newFilterParams = { ...values };
-                // 处理 status 参数（如果存在且是 'all'，则移除）
-                if (newFilterParams.status === 'all') {
-                  delete newFilterParams.status;
-                }
-                setFilterParams(newFilterParams);
-                // 触发表格刷新，ProTable 会将 filterParams 合并到 requestParams 中
-                actionRef.current?.reload();
-              }}
-              className="filter-form"
-            >
-              <Form.Item name="keyword" style={{ marginBottom: 0 }}>
-                <Input
-                  className='filter-search-input'
-                  placeholder="搜索角色编码或名称"
-                  allowClear
-                  onChange={handleFilterChange}
-                  onPressEnter={() => filterForm.submit()}
-                />
-              </Form.Item>
-              <Form.Item name="status" style={{ marginBottom: 0 }}>
-                <Select
-                  className='filter-status-select'
-                  placeholder="角色状态"
-                  allowClear
-                  onChange={() => filterForm.submit()}
-                >
-                  <Select.Option value="all">全部</Select.Option>
-                  <Select.Option value={1}>启用</Select.Option>
-                  <Select.Option value={0}>禁用</Select.Option>
-                </Select>
-              </Form.Item>
-            </Form>
-          ),
           actions: [
             <Button 
               key="add" 
@@ -560,7 +590,7 @@ export default function RoleList() {
         width={600}
         className="role-form-modal"
         centered
-        destroyOnClose
+        destroyOnHidden
       >
         <RoleForm
           key={editingRole ? `edit-${editingRole.id}` : 'add'}
