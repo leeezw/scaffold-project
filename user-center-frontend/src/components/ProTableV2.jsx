@@ -20,6 +20,7 @@ import './ProTableV2.css';
  * @param {boolean} props.cardBordered - 是否显示卡片边框，默认 true
  * @param {Function} props.onDataChange - 数据变化回调 (data, total) => void
  * @param {Object} props.defaultSort - 默认排序配置，如 { createTime: 'desc' }
+ * @param {Object} props.rowSelection - 行选择配置
  * @param {Object} props.tableProps - 传递给 ProTable 的其他属性
  */
 export default function ProTableV2({
@@ -37,6 +38,7 @@ export default function ProTableV2({
   cardBordered = true,
   onDataChange,
   defaultSort,
+  rowSelection,
   tableProps = {},
 }) {
   const internalActionRef = useRef();
@@ -151,6 +153,7 @@ export default function ProTableV2({
       }}
       params={params}
       defaultSort={defaultSort}
+      rowSelection={rowSelection}
       pagination={pagination === undefined ? {
         defaultPageSize: 10,
         pageSizeOptions: ['10', '20', '50', '100'],

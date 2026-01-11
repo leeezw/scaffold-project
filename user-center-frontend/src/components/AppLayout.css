@@ -194,13 +194,14 @@
 /* ==================== 工具栏 ==================== */
 .toolbar {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end; /* 搜索框移除后，右侧对齐 */
   align-items: center;
   padding: var(--spacing-sm) var(--spacing-lg);
   background-color: transparent;
-  margin-top: var(--spacing-lg);
+  margin-top: var(--spacing-sm); /* 减少顶部间距，使布局向上移动 */
   margin-bottom: var(--spacing-xs);
   flex-shrink: 0;
+  min-height: 3rem; /* 确保最小高度 */
 }
 
 /* ==================== 面包屑导航 ==================== */
@@ -260,9 +261,46 @@
 .toolbar-content {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: space-between; /* 左侧标题，右侧操作按钮 */
   width: 100%;
   gap: var(--spacing-md);
+}
+
+/* 工具栏标题区域 */
+.toolbar-title-section {
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+  flex: 1;
+  min-width: 0;
+}
+
+.toolbar-title-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  min-width: 0;
+  flex: 1;
+}
+
+.toolbar-title {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+  font-family: var(--font-family);
+  line-height: 1.5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.toolbar-description {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  margin: 0;
+  font-family: var(--font-family);
+  line-height: 1.5;
 }
 
 /* 搜索框 - Ant Design Input 样式覆盖 */
@@ -297,8 +335,29 @@
 /* 工具栏操作区 */
 .toolbar-actions {
   display: flex;
-  align-items: stretch; /* 让子元素拉伸到相同高度 */
+  align-items: center; /* 居中对齐 */
   gap: var(--spacing-sm);
+}
+
+/* 统计切换按钮 */
+.toggle-stats-btn {
+  height: 2.5rem;
+  padding: 0 1rem;
+  font-size: var(--font-size-sm);
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-light);
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.toggle-stats-btn:hover {
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+  background-color: var(--info-bg);
 }
 
 /* 工具栏按钮 - Ant Design Button 样式覆盖 */

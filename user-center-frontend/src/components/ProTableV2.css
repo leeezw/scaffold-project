@@ -7,20 +7,22 @@
 /* ==================== 卡片样式 ==================== */
 .pro-table-v2 .ant-pro-card {
   border-radius: var(--radius-md);
-  box-shadow: var(--shadow-sm);
-  border: 1px solid var(--border-color);
+  box-shadow: 0rem 0.063rem 0.13rem rgba(184, 200, 224, 0.22); /* 与登录页面一致 */
+  border: solid 0.063rem #d8e0f0; /* 与登录页面一致 */
+  background-color: var(--bg-primary);
 }
 
 .pro-table-v2 .ant-pro-card-body {
-  padding: var(--spacing-sm);
+  padding: var(--spacing-md);
 }
 
 /* ==================== 表格头部 ==================== */
 .pro-table-v2 .ant-pro-table-list-toolbar {
-  padding: var(--spacing-xs) var(--spacing-sm);
+  padding: var(--spacing-md) var(--spacing-lg);
   border-bottom: 1px solid var(--border-light);
-  margin-bottom: var(--spacing-xs);
-  min-height: 36px;
+  margin-bottom: 0;
+  min-height: auto;
+  background-color: var(--bg-primary);
 }
 
 .pro-table-v2 .ant-pro-table-list-toolbar-title {
@@ -28,6 +30,7 @@
   font-weight: 700;
   color: var(--text-primary);
   font-family: var(--font-family);
+  line-height: 1.5;
 }
 
 .pro-table-v2 .ant-pro-table-list-toolbar-extra {
@@ -100,7 +103,9 @@
 .pro-table-v2 .ant-pro-table-list-toolbar-filter {
   display: flex;
   align-items: center;
-  gap: var(--spacing-md);
+  gap: var(--spacing-sm);
+  flex-wrap: wrap;
+  width: 100%;
 }
 
 .pro-table-v2 .ant-pro-table-list-toolbar-filter .search-toolbar {
@@ -223,18 +228,20 @@
 
 .pro-table-v2 .ant-table-thead > tr > th {
   background-color: var(--bg-tertiary);
-  font-size: var(--font-size-sm);
+  font-size: 0.88rem; /* 与登录页面一致 */
   font-weight: 700;
-  color: var(--text-secondary);
-  border-bottom: 1px solid var(--border-color);
+  color: #7d8592; /* 与登录页面一致 */
+  border-bottom: 1px solid #d8e0f0; /* 与登录页面一致 */
   padding: var(--spacing-sm) var(--spacing-md);
+  font-family: var(--font-family);
 }
 
 .pro-table-v2 .ant-table-tbody > tr > td {
-  font-size: var(--font-size-sm);
-  color: var(--text-primary);
-  border-bottom: 1px solid var(--border-color);
+  font-size: 0.88rem; /* 与登录页面一致 */
+  color: #0a1629; /* 与登录页面一致 */
+  border-bottom: 1px solid #d8e0f0; /* 与登录页面一致 */
   padding: var(--spacing-md);
+  font-family: var(--font-family);
 }
 
 /* 操作列样式优化 */
@@ -267,7 +274,11 @@
 }
 
 .pro-table-v2 .ant-table-tbody > tr:hover > td {
-  background-color: var(--info-bg);
+  background-color: #e8f2ff; /* 与登录页面一致 */
+}
+
+.pro-table-v2 .ant-table-tbody > tr.ant-table-row-selected > td {
+  background-color: #e8f2ff; /* 选中行背景 */
 }
 
 /* ==================== 工具栏按钮 - 统一为表单样式 ==================== */
@@ -332,9 +343,10 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-top: var(--spacing-lg);
-  margin-top: var(--spacing-lg);
-  border-top: 1px solid var(--border-light);
+  padding-top: var(--spacing-md);
+  margin-top: var(--spacing-md);
+  border-top: 1px solid #d8e0f0; /* 与登录页面一致 */
+  font-family: var(--font-family);
 }
 
 /* 分页信息区域（左侧）- 匹配之前版本的样式 */
@@ -394,14 +406,15 @@
 
 .pro-table-v2 .ant-pagination-item {
   border-radius: var(--radius-sm);
-  border-color: var(--border-color);
+  border-color: #d8e0f0; /* 与登录页面一致 */
   margin: 0;
   vertical-align: middle;
+  font-family: var(--font-family);
 }
 
 .pro-table-v2 .ant-pagination-item-active {
-  background-color: var(--primary-color);
-  border-color: var(--primary-color);
+  background-color: #3f8cff; /* 与登录页面一致 */
+  border-color: #3f8cff;
 }
 
 .pro-table-v2 .ant-pagination-item-active a {
@@ -409,11 +422,11 @@
 }
 
 .pro-table-v2 .ant-pagination-item:hover {
-  border-color: var(--primary-color);
+  border-color: #3f8cff; /* 与登录页面一致 */
 }
 
 .pro-table-v2 .ant-pagination-item:hover a {
-  color: var(--primary-color);
+  color: #3f8cff; /* 与登录页面一致 */
 }
 
 .pro-table-v2 .ant-pagination-prev,

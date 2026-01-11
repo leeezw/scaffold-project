@@ -1,8 +1,8 @@
 import { Outlet, useNavigate, useLocation } from 'react-router-dom';
-import { useState, useEffect, useRef, useMemo, useCallback } from 'react';
-import { Input, Button, Dropdown, Avatar, Badge, Breadcrumb, Empty, Spin } from 'antd';
+import { useState, useEffect, useRef, useMemo, useCallback, createContext, useContext } from 'react';
+import { Button, Dropdown, Avatar, Badge, Breadcrumb, Empty, Spin } from 'antd';
 import { 
-  SearchOutlined, 
+  // SearchOutlined, // 搜索框已移除
   BellOutlined, 
   UserOutlined, 
   LogoutOutlined,
@@ -17,7 +17,8 @@ import {
   UserSwitchOutlined,
   FileTextOutlined,
   MenuFoldOutlined,
-  MenuUnfoldOutlined
+  MenuUnfoldOutlined,
+  UpOutlined
 } from '@ant-design/icons';
 import { useAuthContext } from '../hooks/AuthProvider.jsx';
 import request from '../api/index.js';
@@ -51,16 +52,26 @@ const logoutItem = {
   icon: LogoutOutlined,
 };
 
+// 创建页面工具栏 Context
+const PageToolbarContext = createContext(null);
+
+export const usePageToolbar = () => {
+  const context = useContext(PageToolbarContext);
+  return context;
+};
+
 export default function AppLayout() {
   const { user, setUser, setToken, token } = useAuthContext();
   const navigate = useNavigate();
   const location = useLocation();
-  const [searchValue, setSearchValue] = useState('');
+  // const [searchValue, setSearchValue] = useState(''); // 搜索框已移除
   const [showUserMenu, setShowUserMenu] = useState(false);
   const [menuTree, setMenuTree] = useState([]);
   const [menuLoading, setMenuLoading] = useState(false);
   const [pathMetaMap, setPathMetaMap] = useState({});
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [statsVisible, setStatsVisible] = useState(true); // 统计卡片显示/隐藏状态
+  const [showStatsToggle, setShowStatsToggle] = useState(false); // 是否显示统计切换按钮
   const userMenuRef = useRef(null);
 
   const sortMenus = useCallback((menus = []) => {
@@ -216,6 +227,19 @@ export default function AppLayout() {
         }
       }
     });
+    
+    // 添加页面描述信息
+    const pageDescriptions = {
+      '/': '管理系统用户信息、角色和权限设置',
+      '/roles': '管理系统角色信息、权限配置',
+      '/permissions': '管理系统权限配置、菜单管理',
+      '/sessions': '管理系统用户会话、在线状态',
+    };
+    
+    if (matched) {
+      matched.description = pageDescriptions[matched.path] || '';
+    }
+    
     return matched;
   }, [location.pathname, pathMetaMap]);
 
@@ -292,11 +316,11 @@ export default function AppLayout() {
     }
   };
 
-  const handleSearch = (e) => {
-    e.preventDefault();
-    // 搜索逻辑可以在这里实现
-    console.log('搜索:', searchValue);
-  };
+  // const handleSearch = (e) => {
+  //   e.preventDefault();
+  //   // 搜索逻辑可以在这里实现
+  //   console.log('搜索:', searchValue);
+  // }; // 搜索框已移除
 
   // 获取用户头像显示内容
   const getUserAvatarProps = () => {
@@ -418,19 +442,33 @@ export default function AppLayout() {
       <main className={`main-content ${sidebarCollapsed ? 'main-content-collapsed' : ''}`}>
         <header className="toolbar">
           <div className="toolbar-content">
-            {/* 左侧搜索框 */}
-            <Input
-              className="toolbar-search"
-              placeholder="搜索用户名、昵称或邮箱"
-              prefix={<SearchOutlined />}
-              value={searchValue}
-              onChange={(e) => setSearchValue(e.target.value)}
-              onPressEnter={handleSearch}
-              allowClear
-            />
+            {/* 左侧页面标题 */}
+            {currentBreadcrumb && (
+              <div className="toolbar-title-section">
+                <div className="toolbar-title-content">
+                  <h2 className="toolbar-title">{currentBreadcrumb.label}</h2>
+                  {currentBreadcrumb.description && (
+                    <p className="toolbar-description">{currentBreadcrumb.description}</p>
+                  )}
+                </div>
+              </div>
+            )}
 
             {/* 右侧工具栏 */}
             <div className="toolbar-actions">
+              {/* 统计显示/隐藏按钮 */}
+              {showStatsToggle && (
+                <Button
+                  type="text"
+                  icon={statsVisible ? <UpOutlined /> : <DownOutlined />}
+                  onClick={() => setStatsVisible(!statsVisible)}
+                  className="toggle-stats-btn"
+                  title={statsVisible ? '隐藏统计' : '显示统计'}
+                >
+                  {statsVisible ? '隐藏统计' : '显示统计'}
+                </Button>
+              )}
+              
               {/* 通知按钮 */}
               <Badge count={0} size="small">
                 <Button
@@ -481,7 +519,9 @@ export default function AppLayout() {
         </nav>
 
         <section className="content">
-          <Outlet />
+          <PageToolbarContext.Provider value={{ statsVisible, setStatsVisible, setShowStatsToggle }}>
+            <Outlet />
+          </PageToolbarContext.Provider>
         </section>
       </main>
     </div>

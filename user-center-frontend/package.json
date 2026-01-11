@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "lint": "eslint \"src/**/*.{js,jsx}\""
+    "lint": "eslint \"src/**/*.{js,jsx}\"",
+    "generate:crud": "node scripts/generate-crud.js"
   },
   "dependencies": {
     "@ant-design/charts": "^2.6.6",

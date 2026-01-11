@@ -3,7 +3,135 @@
 .user-list-page {
   display: flex;
   flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+/* ==================== 页面标题区域 ==================== */
+/* 页面标题已移至 AppLayout 工具栏，以下样式已不再使用 */
+/*
+.page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-xs);
+  gap: var(--spacing-md);
+}
+
+.page-title-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  flex: 1;
+}
+
+.page-header-actions {
+  display: flex;
+  align-items: center;
   gap: var(--spacing-sm);
+  flex-shrink: 0;
+}
+
+.toggle-stats-btn {
+  height: 2.5rem;
+  padding: 0 1rem;
+  font-size: var(--font-size-sm);
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-light);
+  transition: all 0.2s ease;
+}
+
+.toggle-stats-btn:hover {
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+  background-color: var(--info-bg);
+}
+
+.page-title {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+  font-family: var(--font-family);
+  line-height: 1.5;
+}
+
+.page-description {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  margin: 0;
+  font-family: var(--font-family);
+  line-height: 1.5;
+}
+*/
+
+/* ==================== 搜索区域 ==================== */
+.search-section {
+  background-color: var(--bg-primary);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-light);
+  padding: var(--spacing-md);
+}
+
+/* ==================== 批量操作区域 ==================== */
+.batch-actions-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--info-bg);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--primary-color);
+  padding: var(--spacing-sm) var(--spacing-md);
+  gap: var(--spacing-md);
+  flex-wrap: wrap;
+}
+
+.batch-actions-info {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  flex-shrink: 0;
+}
+
+.selected-count {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--primary-color);
+  font-family: var(--font-family);
+}
+
+.batch-actions-buttons {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  flex-wrap: wrap;
+  flex: 1;
+  justify-content: flex-end;
+}
+
+.batch-actions-section .ant-btn {
+  height: 2.5rem;
+  padding: 0 1rem;
+  font-size: var(--font-size-sm);
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .batch-actions-section {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .batch-actions-info {
+    width: 100%;
+  }
+
+  .batch-actions-buttons {
+    width: 100%;
+    justify-content: flex-start;
+  }
 }
 
 /* ==================== 统计卡片 ==================== */
@@ -134,13 +262,16 @@
 .user-list-page .filter-form {
   display: flex;
   align-items: center;
-  gap: var(--spacing-md);
+  gap: var(--spacing-sm);
+  flex-wrap: wrap;
+  width: 100%;
 }
 
 /* 筛选输入框样式 - 统一为表单样式 */
 .pro-table-v2 .ant-pro-table-list-toolbar-filter .filter-search-input,
 .user-list-page .filter-search-input {
   width: 280px;
+  flex-shrink: 0;
 }
 
 /* 移除外层容器的边框 - 针对 ant-form-item-control-input */
@@ -190,6 +321,7 @@
 .user-list-page .filter-status-select {
   width: 140px;
   height: 3rem; /* 与表单一致 */
+  flex-shrink: 0;
 }
 
 .pro-table-v2 .ant-pro-table-list-toolbar-filter .filter-status-select .ant-select-selector,
@@ -237,6 +369,26 @@
 .pro-table-v2 .ant-pro-table-list-toolbar-filter .filter-form .ant-form-item,
 .user-list-page .filter-form .ant-form-item {
   margin-bottom: 0;
+}
+
+/* 日期时间范围选择器在筛选表单中的样式 */
+.user-list-page .filter-form .date-range-picker-wrapper {
+  width: 360px;
+  flex-shrink: 0;
+}
+
+.user-list-page .filter-form .date-range-picker-wrapper .ant-picker {
+  width: 100%;
+  height: 3rem;
+}
+
+.user-list-page .filter-form .date-range-picker-wrapper .ant-picker .ant-picker-input {
+  height: 3rem;
+}
+
+.user-list-page .filter-form .date-range-picker-wrapper .ant-picker .ant-picker-input > input {
+  height: 3rem;
+  line-height: 3rem;
 }
 
 .search-toolbar .ant-btn-primary {

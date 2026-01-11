@@ -1,5 +1,5 @@
 import { useState, useRef, useCallback, useEffect } from 'react';
-import { Card, Statistic, Button, Space, Tag, Modal, Form, message, Input, Select } from 'antd';
+import { Card, Statistic, Button, Space, Tag, Modal, Form, message, Input, Select, Checkbox, Dropdown } from 'antd';
 import { 
   UserOutlined, 
   CheckCircleOutlined, 
@@ -8,12 +8,16 @@ import {
   EditOutlined,
   SafetyOutlined,
   PoweroffOutlined,
+  DeleteOutlined,
+  MoreOutlined,
 } from '@ant-design/icons';
 import { ProFormText, ProFormSelect } from '@ant-design/pro-components';
 import request from '../api/index.js';
 import UserForm from '../components/UserForm.jsx';
 import RoleSelectModal from '../components/RoleSelectModal.jsx';
+import TableSearchForm from '../components/TableSearchForm.jsx';
 import ProTableV2 from '../components/ProTableV2.jsx';
+import { usePageToolbar } from '../components/AppLayout.jsx';
 import './UserList.css';
 
 const { Search } = Input;
@@ -34,7 +38,17 @@ export default function UserList() {
   const [filterParams, setFilterParams] = useState({ status: 'all' });
   const [roleModalVisible, setRoleModalVisible] = useState(false);
   const [selectedUser, setSelectedUser] = useState(null);
+  const [selectedRowKeys, setSelectedRowKeys] = useState([]);
+  const { statsVisible, setStatsVisible, setShowStatsToggle } = usePageToolbar(); // 从 AppLayout 获取统计控制
   const debounceTimerRef = useRef(null);
+  
+  // 组件挂载时显示统计切换按钮
+  useEffect(() => {
+    setShowStatsToggle(true);
+    return () => {
+      setShowStatsToggle(false);
+    };
+  }, [setShowStatsToggle]);
 
   // 防抖处理筛选
   const handleFilterChange = useCallback(() => {
@@ -60,7 +74,18 @@ export default function UserList() {
   // 请求函数 - 适配 ProTableV2
   const fetchUsers = async (params) => {
     try {
-      const res = await request.get('/users/page', { params });
+      // 处理日期时间范围参数
+      const requestParams = { ...params };
+      
+      // 如果存在日期范围，提取开始时间和结束时间
+      if (params.dateRange) {
+        requestParams.startTime = params.startTime;
+        requestParams.endTime = params.endTime;
+        // 移除 dateRange 对象，避免发送到后端
+        delete requestParams.dateRange;
+      }
+      
+      const res = await request.get('/users/page', { params: requestParams });
       // 处理新的响应结构：{ code, data: { pageData: { list, total }, total, enabledCount, disabledCount, todayNewCount } }
       if (res.code === 200 && res.data) {
         // 更新统计数据
@@ -229,6 +254,92 @@ export default function UserList() {
     handleRefresh();
   };
 
+  // 批量操作 - 批量删除
+  const handleBatchDelete = () => {
+    if (selectedRowKeys.length === 0) {
+      message.warning('请先选择要删除的用户');
+      return;
+    }
+    
+    Modal.confirm({
+      title: '确认批量删除',
+      content: `确定要删除选中的 ${selectedRowKeys.length} 个用户吗？此操作不可恢复。`,
+      okText: '确认删除',
+      cancelText: '取消',
+      okType: 'danger',
+      onOk: async () => {
+        try {
+          const res = await request.delete('/users/batch', {
+            data: { ids: selectedRowKeys }
+          });
+          if (res.code === 200) {
+            message.success('批量删除成功');
+            setSelectedRowKeys([]);
+            handleRefresh();
+          } else {
+            message.error(res.message || '批量删除失败');
+          }
+        } catch (error) {
+          message.error(error.message || '批量删除失败');
+        }
+      }
+    });
+  };
+
+  // 批量操作 - 批量修改状态
+  const handleBatchChangeStatus = (newStatus) => {
+    if (selectedRowKeys.length === 0) {
+      message.warning('请先选择要操作的用户');
+      return;
+    }
+    
+    const statusText = newStatus === 1 ? '启用' : '禁用';
+    Modal.confirm({
+      title: `确认批量${statusText}`,
+      content: `确定要${statusText}选中的 ${selectedRowKeys.length} 个用户吗？`,
+      okText: `确认${statusText}`,
+      cancelText: '取消',
+      onOk: async () => {
+        try {
+          const res = await request.put('/users/batch/status', {
+            ids: selectedRowKeys,
+            status: newStatus
+          });
+          if (res.code === 200) {
+            message.success(`已成功${statusText} ${selectedRowKeys.length} 个用户`);
+            setSelectedRowKeys([]);
+            handleRefresh();
+          } else {
+            message.error(res.message || `批量${statusText}失败`);
+          }
+        } catch (error) {
+          message.error(error.message || `批量${statusText}失败`);
+        }
+      }
+    });
+  };
+
+  // 批量操作 - 批量授予角色
+  const handleBatchAssignRoles = () => {
+    if (selectedRowKeys.length === 0) {
+      message.warning('请先选择要操作的用户');
+      return;
+    }
+    // TODO: 实现批量授予角色功能
+    message.info('批量授予角色功能开发中');
+  };
+
+  // 行选择配置
+  const rowSelection = {
+    selectedRowKeys,
+    onChange: (keys) => {
+      setSelectedRowKeys(keys);
+    },
+    getCheckboxProps: (record) => ({
+      disabled: false,
+    }),
+  };
+
   const columns = [
     {
       title: 'ID',
@@ -341,7 +452,8 @@ export default function UserList() {
   return (
     <div className="user-list-page">
       {/* 统计卡片 */}
-      <div className="stats-grid">
+      {statsVisible && (
+        <div className="stats-grid">
         <Card className="stat-card">
           <Statistic
             title="用户总数"
@@ -374,7 +486,86 @@ export default function UserList() {
             valueStyle={{ color: '#0a1629' }}
           />
         </Card>
+        </div>
+      )}
+
+      {/* 搜索表单区域 */}
+      <div className="search-section">
+        <TableSearchForm
+          form={filterForm}
+          initialValues={{ status: 'all' }}
+          onFinish={async (values) => {
+            // 当筛选条件变化时，更新筛选参数并触发表格刷新
+            const newFilterParams = { ...values };
+            // 处理 status 参数（如果存在且是 'all'，则移除）
+            if (newFilterParams.status === 'all') {
+              delete newFilterParams.status;
+            }
+            setFilterParams(newFilterParams);
+            // 触发表格刷新，ProTable 会将 filterParams 合并到 requestParams 中
+            actionRef.current?.reload();
+          }}
+          onKeywordChange={handleFilterChange}
+          config={{
+            showKeyword: true,
+            keywordPlaceholder: '搜索用户名、昵称、邮箱或手机号',
+            showStatus: true,
+            statusOptions: [
+              { label: '全部', value: 'all' },
+              { label: '启用', value: 1 },
+              { label: '禁用', value: 0 },
+            ],
+            showDateRange: true,
+            dateRangePlaceholder: ['创建开始时间', '创建结束时间'],
+            dateRangeStartName: 'startTime',
+            dateRangeEndName: 'endTime',
+          }}
+        />
       </div>
+
+      {/* 批量操作区域 */}
+      {selectedRowKeys.length > 0 && (
+        <div className="batch-actions-section">
+          <div className="batch-actions-info">
+            <span className="selected-count">已选择 {selectedRowKeys.length} 项</span>
+          </div>
+          <div className="batch-actions-buttons">
+            <Space>
+              <Button
+                icon={<CheckCircleOutlined />}
+                onClick={() => handleBatchChangeStatus(1)}
+              >
+                批量启用
+              </Button>
+              <Button
+                icon={<StopOutlined />}
+                onClick={() => handleBatchChangeStatus(0)}
+              >
+                批量禁用
+              </Button>
+              <Button
+                icon={<SafetyOutlined />}
+                onClick={handleBatchAssignRoles}
+              >
+                批量授予角色
+              </Button>
+              <Button
+                danger
+                icon={<DeleteOutlined />}
+                onClick={handleBatchDelete}
+              >
+                批量删除
+              </Button>
+              <Button
+                type="text"
+                onClick={() => setSelectedRowKeys([])}
+              >
+                取消选择
+              </Button>
+            </Space>
+          </div>
+        </div>
+      )}
 
       {/* 数据表格 */}
       <ProTableV2
@@ -388,48 +579,8 @@ export default function UserList() {
         defaultSort={{
           createTime: 'desc',
         }}
+        rowSelection={rowSelection}
         toolbar={{
-          filter: (
-            <Form
-              form={filterForm}
-              layout="inline"
-              initialValues={{ status: 'all' }}
-              onFinish={async (values) => {
-                // 当筛选条件变化时，更新筛选参数并触发表格刷新
-                const newFilterParams = { ...values };
-                // 处理 status 参数（如果存在且是 'all'，则移除）
-                if (newFilterParams.status === 'all') {
-                  delete newFilterParams.status;
-                }
-                setFilterParams(newFilterParams);
-                // 触发表格刷新，ProTable 会将 filterParams 合并到 requestParams 中
-                actionRef.current?.reload();
-              }}
-              className="filter-form"
-            >
-              <Form.Item name="keyword" style={{ marginBottom: 0 }}>
-                <Input
-                  className='filter-search-input'
-                placeholder="搜索用户名、昵称、邮箱或手机号"
-                  allowClear
-                  onChange={handleFilterChange}
-                  onPressEnter={() => filterForm.submit()}
-              />
-              </Form.Item>
-              <Form.Item name="status" style={{ marginBottom: 0 }}>
-                <Select
-                  className='filter-status-select'
-                placeholder="用户状态"
-                  allowClear
-                  onChange={() => filterForm.submit()}
-                >
-                  <Select.Option value="all">全部</Select.Option>
-                  <Select.Option value={1}>启用</Select.Option>
-                  <Select.Option value={0}>禁用</Select.Option>
-                </Select>
-              </Form.Item>
-            </Form>
-          ),
           actions: [
             <Button 
               key="add" 
