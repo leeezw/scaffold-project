@@ -11,6 +11,7 @@ import ComponentShowcase from './pages/ComponentShowcase.jsx';
 import EquipmentList from './pages/EquipmentList.jsx';
 import RentalOrderList from './pages/RentalOrderList.jsx';
 import EquipmentCategoryList from './pages/EquipmentCategoryList.jsx';
+import CustomerList from './pages/CustomerList.jsx';
 import AppLayout from './components/AppLayout.jsx';
 
 function PrivateRoute({ children }) {
@@ -43,6 +44,7 @@ export default function App() {
         <Route path="equipments" element={<EquipmentList />} />
         <Route path="equipment-categories" element={<EquipmentCategoryList />} />
         <Route path="rental-orders" element={<RentalOrderList />} />
+        <Route path="customers" element={<CustomerList />} />
       </Route>
     </Routes>
   );

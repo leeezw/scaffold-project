@@ -1,0 +1,174 @@
+/* 客户列表页面样式 - 基于设计系统 */
+
+.customer-list-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+/* 统计卡片、搜索区域、批量操作等样式复用 UserList.css */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-xs);
+}
+
+.stats-grid .stat-card.ant-card {
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-color);
+  transition: all var(--transition-base) var(--ease-out);
+}
+
+.stats-grid .stat-card.ant-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.stats-grid .stat-card .ant-card-body {
+  padding: var(--spacing-md) var(--spacing-lg);
+}
+
+.stats-grid .stat-card .ant-statistic-title {
+  font-size: var(--font-size-xs);
+  color: var(--text-secondary);
+  font-weight: 500;
+  margin-bottom: 0.25rem;
+}
+
+.stats-grid .stat-card .ant-statistic-content {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.stats-grid .stat-card .ant-statistic-content-prefix {
+  margin-right: var(--spacing-sm);
+}
+
+.search-section {
+  background-color: var(--bg-primary);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-light);
+  padding: var(--spacing-md);
+}
+
+.batch-actions-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--info-bg);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--primary-color);
+  padding: var(--spacing-sm) var(--spacing-md);
+  gap: var(--spacing-md);
+  flex-wrap: wrap;
+}
+
+.batch-actions-info {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  flex-shrink: 0;
+}
+
+.selected-count {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--primary-color);
+  font-family: var(--font-family);
+}
+
+.batch-actions-buttons {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  flex-wrap: wrap;
+  flex: 1;
+  justify-content: flex-end;
+}
+
+.batch-actions-section .ant-btn {
+  height: 2.5rem;
+  padding: 0 1rem;
+  font-size: var(--font-size-sm);
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+}
+
+.customer-form-modal.ant-modal-centered .ant-modal {
+  top: 50%;
+  transform: translateY(-50%);
+  padding-bottom: 0;
+}
+
+.customer-form-modal .ant-modal-content {
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  max-height: calc(100vh - 120px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.customer-form-modal .ant-modal-header {
+  border-bottom: 1px solid var(--border-light);
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  flex-shrink: 0;
+}
+
+.customer-form-modal .ant-modal-title {
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  color: var(--text-primary);
+  font-family: var(--font-family);
+}
+
+.customer-form-modal .ant-modal-body {
+  padding: var(--spacing-md) var(--spacing-lg);
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+  max-height: calc(100vh - 300px);
+}
+
+.customer-form-modal .ant-modal-footer {
+  display: none;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-lg);
+  padding-top: var(--spacing-lg);
+  border-top: 1px solid var(--border-light);
+}
+
+.modal-footer .ant-btn {
+  min-width: 80px;
+}
+
+@media (max-width: 768px) {
+  .batch-actions-section {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .batch-actions-info {
+    width: 100%;
+  }
+
+  .batch-actions-buttons {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .customer-form-modal {
+    width: 90% !important;
+    max-width: 700px;
+  }
+}
+
